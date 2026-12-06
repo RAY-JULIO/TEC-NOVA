@@ -151,6 +151,30 @@
       min-height: 1.2em;
     }
 
+    .signup__info {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #d4af37;
+      min-height: 1.2em;
+    }
+
+    .signup__recover {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #8a8578;
+    }
+
+    .signup__recover a {
+      color: #d4af37;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      transition: border-color 140ms ease;
+    }
+
+    .signup__recover a:hover {
+      border-color: #d4af37;
+    }
+
     .signup__submit {
       font-family: inherit;
       font-size: 0.95rem;
@@ -238,79 +262,80 @@
       </label>
       <p id="error" class="signup__error" role="alert"></p>
       <button class="signup__submit" type="submit">Crear cuenta</button>
+      <p id="info" class="signup__info" role="status"></p>
+      <p class="signup__recover">¿Ya tienes cuenta y no puedes entrar? <a href="#" id="reset-link">Recuperar contraseña</a></p>
     </form>
   </main>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
-  <script>
-    const USERS_KEY = "tecnova-users";
-    const SESSION_KEY = "tecnova-session";
+  <script type="module">
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { app } from "./js/firebase-config.js";
 
-    if (localStorage.getItem(SESSION_KEY)) {
-      window.location.replace("pagina.html?modo=sesion");
-    }
+    const auth = getAuth(app);
 
-    async function hashPassword(password) {
-      if (window.isSecureContext && window.crypto && crypto.subtle) {
-        const bytes = new TextEncoder().encode(password);
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
-        return Array.from(new Uint8Array(digest))
-          .map((byte) => byte.toString(16).padStart(2, "0"))
-          .join("");
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.replace("pagina.html?modo=sesion");
       }
-      let hash = 5381;
-      for (let i = 0; i < password.length; i++) {
-        hash = ((hash << 5) + hash + password.charCodeAt(i)) | 0;
-      }
-      return `djb2-${hash}`;
-    }
+    });
 
-    function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
+    const form = document.getElementById("signup-form");
+    const emailInput = document.getElementById("email");
+    const errorEl = document.getElementById("error");
+    const infoEl = document.getElementById("info");
 
-    function showError(message) {
-      document.getElementById("error").textContent = message;
-    }
+    const MESSAGES = {
+      "auth/email-already-in-use": "Ya existe una cuenta con ese correo. Usa la opción de recuperar contraseña.",
+      "auth/weak-password": "La contraseña debe tener al menos 6 caracteres.",
+      "auth/invalid-email": "Escribe un correo válido.",
+      "auth/missing-password": "Escribe una contraseña.",
+      "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
+    };
 
-    document.getElementById("signup-form").addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      errorEl.textContent = "";
+      infoEl.textContent = "";
+
       const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim().toLowerCase();
+      const email = emailInput.value.trim();
       const password = document.getElementById("password").value;
       const confirm = document.getElementById("confirm").value;
-      const users = getUsers();
 
       if (password !== confirm) {
-        showError("Las contraseñas no coinciden.");
+        errorEl.textContent = "Las contraseñas no coinciden.";
         return;
       }
 
-      const existing = users.find((user) => user.email === email);
-      if (existing) {
-        if (existing.passwordHash === (await hashPassword(password))) {
-          localStorage.setItem(SESSION_KEY, JSON.stringify({ email: existing.email, name: existing.name }));
-          window.location.replace("pagina.html?modo=sesion");
-          return;
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) {
+          await updateProfile(credential.user, { displayName: name });
         }
-        showError("Ya existe una cuenta con ese correo.");
+        window.location.replace("pagina.html?modo=sesion");
+      } catch (error) {
+        errorEl.textContent = MESSAGES[error.code] || "No se pudo crear la cuenta. Inténtalo de nuevo.";
+      }
+    });
+
+    document.getElementById("reset-link").addEventListener("click", async (event) => {
+      event.preventDefault();
+      errorEl.textContent = "";
+      infoEl.textContent = "";
+
+      const email = emailInput.value.trim();
+      if (!email) {
+        errorEl.textContent = "Escribe tu correo arriba y vuelve a picar aquí.";
         return;
       }
 
-      const user = {
-        name,
-        email,
-        passwordHash: await hashPassword(password),
-        createdAt: new Date().toISOString(),
-      };
-
-      users.push(user);
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, name: user.name }));
-      window.location.replace("pagina.html?modo=sesion");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        infoEl.textContent = "Te enviamos un correo para recuperar tu contraseña.";
+      } catch (error) {
+        errorEl.textContent = MESSAGES[error.code] || "No pudimos enviar el correo de recuperación.";
+      }
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
