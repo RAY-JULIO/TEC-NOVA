@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>TecNova — Crear cuenta</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #f5f0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.85);
+      color: #0a0a0a;
+    }
+
+    .frame {
+      position: fixed;
+      inset: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      pointer-events: none;
+    }
+
+    .watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: min(58vmin, 540px);
+      color: rgba(212, 175, 55, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .corner {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-color: #d4af37;
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .corner--tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
+    .corner--tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
+    .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
+    .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .signup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      width: min(360px, 100%);
+      position: relative;
+    }
+
+    .signup__title {
+      margin: 0;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 500;
+      color: #d4af37;
+      letter-spacing: 0.14em;
+    }
+
+    .signup__line {
+      width: 40px;
+      height: 1px;
+      margin: 24px 0 36px;
+      background: #d4af37;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+
+    .signup__form {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      width: 100%;
+    }
+
+    .signup__field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .signup__field span {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8a8578;
+    }
+
+    .signup__field input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f5f0e6;
+      font-family: inherit;
+      font-size: 1.05rem;
+      padding: 8px 2px;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .signup__field input:focus {
+      border-bottom-color: #d4af37;
+    }
+
+    .signup__error {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #c96b5f;
+      min-height: 1.2em;
+    }
+
+    .signup__submit {
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid #d4af37;
+      padding: 15px 30px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .signup__submit:hover {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #6b665c;
+      pointer-events: none;
+    }
+
+    .rise {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .rise--title { animation-delay: 0ms; }
+    .rise--form { animation-delay: 480ms; }
+    .rise--footer { animation-delay: 640ms; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes grow {
+      to { transform: scaleX(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rise {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .signup__line { animation: none; transform: none; }
+      .signup__submit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark fade" aria-hidden="true">TN</div>
+  <div class="frame"></div>
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+  <main class="signup">
+    <h1 class="signup__title rise rise--title">Crear cuenta</h1>
+    <div class="signup__line"></div>
+    <form id="signup-form" class="signup__form rise rise--form">
+      <label class="signup__field">
+        <span>Nombre completo</span>
+        <input id="name" type="text" required autocomplete="name" />
+      </label>
+      <label class="signup__field">
+        <span>Correo electrónico</span>
+        <input id="email" type="email" required autocomplete="email" />
+      </label>
+      <label class="signup__field">
+        <span>Contraseña</span>
+        <input id="password" type="password" required minlength="6" autocomplete="new-password" />
+      </label>
+      <label class="signup__field">
+        <span>Confirmar contraseña</span>
+        <input id="confirm" type="password" required minlength="6" autocomplete="new-password" />
+      </label>
+      <p id="error" class="signup__error" role="alert"></p>
+      <button class="signup__submit" type="submit">Crear cuenta</button>
+    </form>
+  </main>
+  <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
+  <script>
+    const USERS_KEY = "tecnova-users";
+    const SESSION_KEY = "tecnova-session";
+
+    if (localStorage.getItem(SESSION_KEY)) {
+      window.location.replace("pagina.html?modo=sesion");
+    }
+
+    async function hashPassword(password) {
+      if (window.isSecureContext && window.crypto && crypto.subtle) {
+        const bytes = new TextEncoder().encode(password);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      let hash = 5381;
+      for (let i = 0; i < password.length; i++) {
+        hash = ((hash << 5) + hash + password.charCodeAt(i)) | 0;
+      }
+      return `djb2-${hash}`;
+    }
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function showError(message) {
+      document.getElementById("error").textContent = message;
+    }
+
+    document.getElementById("signup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      const users = getUsers();
+
+      if (password !== confirm) {
+        showError("Las contraseñas no coinciden.");
+        return;
+      }
+
+      const existing = users.find((user) => user.email === email);
+      if (existing) {
+        if (existing.passwordHash === (await hashPassword(password))) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ email: existing.email, name: existing.name }));
+          window.location.replace("pagina.html?modo=sesion");
+          return;
+        }
+        showError("Ya existe una cuenta con ese correo.");
+        return;
+      }
+
+      const user = {
+        name,
+        email,
+        passwordHash: await hashPassword(password),
+        createdAt: new Date().toISOString(),
+      };
+
+      users.push(user);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, name: user.name }));
+      window.location.replace("pagina.html?modo=sesion");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

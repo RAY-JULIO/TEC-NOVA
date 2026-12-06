@@ -237,7 +237,7 @@
     <h1 class="cover__name rise rise--name">TECNOVA</h1>
     <div class="cover__line grow"></div>
     <nav class="choices">
-      <a class="choice choice--primary rise rise--primary" href="pagina.html?modo=sesion">Sesión</a>
+      <a id="link-sesion" class="choice choice--primary rise rise--primary" href="cuenta.html">Sesión</a>
       <a class="choice choice--muted rise rise--muted" href="pagina.html?modo=invitado">Invitado</a>
     </nav>
     <p class="hint rise rise--hint">Elige cómo entrar</p>
@@ -245,6 +245,11 @@
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const session = localStorage.getItem("tecnova-session");
+    if (session) {
+      document.getElementById("link-sesion").href = "pagina.html?modo=sesion";
+    }
   </script>
 </body>
 </html>
