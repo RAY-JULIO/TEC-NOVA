@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
   <title>TecNova</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" />
   <style>
     * { box-sizing: border-box; }
 
@@ -15,7 +20,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
     }
 
     body::after {
@@ -25,6 +38,11 @@
       pointer-events: none;
       opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.85);
+      color: #0a0a0a;
     }
 
     .frame {
@@ -80,19 +98,25 @@
       align-items: center;
       padding: 24px;
       text-align: center;
+      position: relative;
     }
 
     .cover__name {
       margin: 0;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 400;
+      font-size: clamp(1.9rem, 5.2vw, 3rem);
+      font-weight: 500;
       color: #d4af37;
       letter-spacing: 0.3em;
       text-indent: 0.3em;
-      transition: letter-spacing 200ms ease;
+      white-space: nowrap;
     }
 
-    .cover__name:hover { letter-spacing: 0.34em; }
+    .cover__name .ltr {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: rise 450ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 40ms) forwards;
+    }
 
     .cover__line {
       width: 40px;
@@ -100,6 +124,8 @@
       margin: 26px 0 64px;
       background: #d4af37;
       transform-origin: left center;
+      transform: scaleX(0);
+      animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
     }
 
     .choices {
@@ -110,6 +136,7 @@
     }
 
     .choice {
+      position: relative;
       display: inline-block;
       min-width: 240px;
       font-family: inherit;
@@ -120,6 +147,7 @@
       text-align: center;
       padding: 17px 44px;
       cursor: pointer;
+      overflow: hidden;
       transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
     }
 
@@ -128,8 +156,24 @@
       border: 1px solid #d4af37;
     }
 
+    .choice--primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -30%;
+      width: 20%;
+      background: linear-gradient(105deg, transparent, rgba(245, 240, 230, 0.22), transparent);
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+
     .choice--primary:hover {
       background: rgba(212, 175, 55, 0.08);
+    }
+
+    .choice--primary:hover::after {
+      animation: shine 600ms ease 80ms;
     }
 
     .choice--muted {
@@ -142,47 +186,17 @@
       border-color: rgba(212, 175, 55, 0.5);
     }
 
-    .hint {
-      margin: 56px 0 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #6b665c;
-    }
-
-    .footer {
-      position: fixed;
-      bottom: 44px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      color: #6b665c;
-      pointer-events: none;
-    }
-
     .rise {
       opacity: 0;
       transform: translateY(8px);
       animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .rise--name { animation-delay: 0ms; }
-    .rise--primary { animation-delay: 300ms; }
-    .rise--muted { animation-delay: 380ms; }
-    .rise--hint { animation-delay: 460ms; }
-    .rise--side { animation-delay: 460ms; }
-    .rise--footer { animation-delay: 540ms; }
-
-    .fade {
-      opacity: 0;
-      animation: fade 800ms ease 100ms forwards;
-    }
-
-    @keyframes fade {
-      to { opacity: 1; }
-    }
+    .rise--primary { animation-delay: 620ms; }
+    .rise--muted { animation-delay: 700ms; }
+    .rise--hint { animation-delay: 780ms; }
+    .rise--side { animation-delay: 780ms; }
+    .rise--footer { animation-delay: 860ms; }
 
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
@@ -196,25 +210,29 @@
       to { opacity: 1; }
     }
 
-    .grow {
-      transform: scaleX(0);
-      animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+    .fade {
+      opacity: 0;
+      animation: fade 800ms ease 100ms forwards;
     }
 
-    @keyframes grow {
-      to { transform: scaleX(1); }
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
+    @keyframes shine {
+      to { transform: translateX(760%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .rise, .grow {
+      .ltr, .rise, .fade {
         animation: none;
         opacity: 1;
         transform: none;
       }
+      .cover__line { animation: none; transform: none; }
       .rise--side { transform: translateY(-50%) rotate(180deg); }
-      .fade { animation: none; opacity: 1; }
-      .cover__name { transition: none; }
       .choice { transition: none; }
+      .choice--primary::after { display: none; }
     }
 
     @media (max-width: 480px) {
@@ -234,8 +252,10 @@
   <div class="corner corner--br"></div>
   <span class="side rise rise--side">TecNova — Acceso</span>
   <main class="cover">
-    <h1 class="cover__name rise rise--name">TECNOVA</h1>
-    <div class="cover__line grow"></div>
+    <h1 class="cover__name" aria-label="TecNova">
+      <span class="ltr" style="--i:0">T</span><span class="ltr" style="--i:1">E</span><span class="ltr" style="--i:2">C</span><span class="ltr" style="--i:3">N</span><span class="ltr" style="--i:4">O</span><span class="ltr" style="--i:5">V</span><span class="ltr" style="--i:6">A</span>
+    </h1>
+    <div class="cover__line"></div>
     <nav class="choices">
       <a class="choice choice--primary rise rise--primary" href="pagina.html?modo=sesion">Sesión</a>
       <a class="choice choice--muted rise rise--muted" href="pagina.html?modo=invitado">Invitado</a>
