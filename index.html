@@ -4,7 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TecNova</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #f5f0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 24px;
+    }
+
+    .choice {
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 18px 44px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .choice:hover,
+    .choice:focus-visible {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .choice { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="choices">
+    <a class="choice" href="pagina.html?modo=sesion">Sesión</a>
+    <a class="choice" href="pagina.html?modo=invitado">Invitado</a>
+  </div>
 </body>
 </html>
