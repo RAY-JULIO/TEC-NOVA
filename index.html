@@ -34,6 +34,33 @@
       pointer-events: none;
     }
 
+    .watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: min(58vmin, 540px);
+      color: rgba(212, 175, 55, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .corner {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-color: #d4af37;
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .corner--tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
+    .corner--tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
+    .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
+    .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
+
     .side {
       position: fixed;
       left: 48px;
@@ -148,6 +175,15 @@
     .rise--side { animation-delay: 460ms; }
     .rise--footer { animation-delay: 540ms; }
 
+    .fade {
+      opacity: 0;
+      animation: fade 800ms ease 100ms forwards;
+    }
+
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -176,6 +212,7 @@
         transform: none;
       }
       .rise--side { transform: translateY(-50%) rotate(180deg); }
+      .fade { animation: none; opacity: 1; }
       .cover__name { transition: none; }
       .choice { transition: none; }
     }
@@ -189,7 +226,12 @@
   </style>
 </head>
 <body>
+  <div class="watermark fade" aria-hidden="true">TN</div>
   <div class="frame"></div>
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
   <span class="side rise rise--side">TecNova — Acceso</span>
   <main class="cover">
     <h1 class="cover__name rise rise--name">TECNOVA</h1>
