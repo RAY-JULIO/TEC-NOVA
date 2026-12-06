@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TecNova — Productos y ventas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">
+      <span class="brand__logo">🛍️</span>
+      <span class="brand__name">TecNova</span>
+    </a>
+    <nav class="nav">
+      <a class="nav__link nav__link--active" href="index.html">Catálogo</a>
+    </nav>
+    <button id="cart-button" class="cart-button" type="button" aria-label="Abrir carrito">
+      🛒
+      <span id="cart-count" class="cart-button__count">0</span>
+    </button>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 id="hero-title">Catálogo de productos</h1>
+      <p id="hero-subtitle">Explora nuestra selección de productos con precios y stock actualizados.</p>
+    </section>
+
+    <section class="toolbar">
+      <label class="toolbar__search">
+        <span class="visually-hidden">Buscar productos</span>
+        <input id="search" type="search" placeholder="Buscar productos…" />
+      </label>
+      <div id="category-filters" class="toolbar__filters" role="group" aria-label="Filtrar por categoría"></div>
+    </section>
+
+    <section class="toolbar-note" aria-live="polite">
+      <span id="product-count"></span>
+    </section>
+
+    <section id="product-grid" class="product-grid"></section>
+    <p id="empty-state" class="empty-state" hidden>No se encontraron productos.</p>
+  </main>
+
+  <div id="cart-overlay" class="cart-overlay" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Carrito de compras" hidden>
+    <header class="cart-drawer__header">
+      <h2>Tu carrito</h2>
+      <button id="cart-close" class="cart-drawer__close" type="button" aria-label="Cerrar carrito">✕</button>
+    </header>
+    <div id="cart-items" class="cart-drawer__items"></div>
+    <p id="cart-empty" class="cart-drawer__empty" hidden>Tu carrito está vacío.</p>
+    <footer class="cart-drawer__footer">
+      <p class="cart-drawer__total">Total: <strong id="cart-total">$0.00</strong></p>
+      <a id="cart-checkout" class="cart-drawer__checkout" href="pedido.html">Ver pedido</a>
+    </footer>
+  </aside>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> TecNova — productos y ventas</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
