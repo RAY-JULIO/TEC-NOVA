@@ -32,6 +32,7 @@ function getCurrentUser() {
   try {
     const session = JSON.parse(localStorage.getItem(SESSION_KEY));
     if (!session) return null;
+    if (session.guest) return { name: "Invitado", email: "", guest: true };
     return getUsers().find((user) => user.email === session.email) || null;
   } catch {
     return null;
@@ -40,10 +41,10 @@ function getCurrentUser() {
 
 function setCurrentUser(user) {
   if (user) {
-    localStorage.setItem(
-      SESSION_KEY,
-      JSON.stringify({ email: user.email, name: user.name })
-    );
+    const session = user.guest
+      ? { guest: true, name: user.name }
+      : { email: user.email, name: user.name };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   } else {
     localStorage.removeItem(SESSION_KEY);
   }
@@ -71,6 +72,7 @@ if (loginForm) {
   const greeting = document.getElementById("auth-greeting");
   const emailLabel = document.getElementById("auth-email");
   const logoutButton = document.getElementById("logout-button");
+  const guestButton = document.getElementById("guest-button");
   const tabLogin = document.getElementById("tab-login");
   const tabRegister = document.getElementById("tab-register");
   const loginError = document.getElementById("login-error");
@@ -89,7 +91,10 @@ if (loginForm) {
   function showLogged(user) {
     formsSection.hidden = true;
     loggedSection.hidden = false;
-    greeting.textContent = `👋 Hola, ${user.name.split(" ")[0]}`;
+    emailLabel.hidden = Boolean(user.guest);
+    greeting.textContent = user.guest
+      ? "👋 Hola, Invitado"
+      : `👋 Hola, ${user.name.split(" ")[0]}`;
     emailLabel.textContent = user.email;
   }
 
@@ -149,6 +154,11 @@ if (loginForm) {
   logoutButton.addEventListener("click", () => {
     setCurrentUser(null);
     showForms("login");
+  });
+
+  guestButton.addEventListener("click", () => {
+    setCurrentUser({ guest: true, name: "Invitado" });
+    showLogged(getCurrentUser());
   });
 
   const year = document.getElementById("year");
