@@ -34,6 +34,19 @@
       pointer-events: none;
     }
 
+    .side {
+      position: fixed;
+      left: 48px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #6b665c;
+      pointer-events: none;
+    }
+
     .cover {
       display: flex;
       flex-direction: column;
@@ -44,7 +57,7 @@
 
     .cover__name {
       margin: 0;
-      font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
       font-weight: 400;
       color: #d4af37;
       letter-spacing: 0.3em;
@@ -57,7 +70,7 @@
     .cover__line {
       width: 40px;
       height: 1px;
-      margin: 26px 0 72px;
+      margin: 26px 0 64px;
       background: #d4af37;
       transform-origin: left center;
     }
@@ -102,6 +115,26 @@
       border-color: rgba(212, 175, 55, 0.5);
     }
 
+    .hint {
+      margin: 56px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #6b665c;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #6b665c;
+      pointer-events: none;
+    }
+
     .rise {
       opacity: 0;
       transform: translateY(8px);
@@ -109,12 +142,22 @@
     }
 
     .rise--name { animation-delay: 0ms; }
-    .rise--line { animation-delay: 150ms; }
     .rise--primary { animation-delay: 300ms; }
     .rise--muted { animation-delay: 380ms; }
+    .rise--hint { animation-delay: 460ms; }
+    .rise--side { animation-delay: 460ms; }
+    .rise--footer { animation-delay: 540ms; }
 
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rise--side { transform: translateY(-50%) rotate(180deg); }
+    .rise--side { animation-name: rise-side; }
+
+    @keyframes rise-side {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .grow {
@@ -132,18 +175,22 @@
         opacity: 1;
         transform: none;
       }
+      .rise--side { transform: translateY(-50%) rotate(180deg); }
       .cover__name { transition: none; }
       .choice { transition: none; }
     }
 
     @media (max-width: 480px) {
       .frame { inset: 14px; }
+      .side { display: none; }
       .choice { min-width: 200px; padding: 15px 30px; }
+      .footer { bottom: 30px; }
     }
   </style>
 </head>
 <body>
   <div class="frame"></div>
+  <span class="side rise rise--side">TecNova — Acceso</span>
   <main class="cover">
     <h1 class="cover__name rise rise--name">TECNOVA</h1>
     <div class="cover__line grow"></div>
@@ -151,6 +198,11 @@
       <a class="choice choice--primary rise rise--primary" href="pagina.html?modo=sesion">Sesión</a>
       <a class="choice choice--muted rise rise--muted" href="pagina.html?modo=invitado">Invitado</a>
     </nav>
+    <p class="hint rise rise--hint">Elige cómo entrar</p>
   </main>
+  <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
