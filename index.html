@@ -243,13 +243,18 @@
     <p class="hint rise rise--hint">Elige cómo entrar</p>
   </main>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
-  <script>
+  <script type="module">
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { app } from "./js/firebase-config.js";
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const session = localStorage.getItem("tecnova-session");
-    if (session) {
-      document.getElementById("link-sesion").href = "pagina.html?modo=sesion";
-    }
+    const auth = getAuth(app);
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("link-sesion").href = "pagina.html?modo=sesion";
+      }
+    });
   </script>
 </body>
 </html>
