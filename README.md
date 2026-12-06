@@ -1,6 +1,6 @@
 # TecNova
 
-Tienda online estática (HTML + CSS + JavaScript): catálogo, carrito y pedidos por WhatsApp.
+Tienda online estática (HTML + CSS + JavaScript): carrito, cuentas y pedidos por WhatsApp.
 Sin base de datos ni servidor: funciona en cualquier hosting gratuito.
 
 ## Configuración (única paso obligatoria)
