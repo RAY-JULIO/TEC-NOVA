@@ -348,6 +348,9 @@
       "auth/invalid-email": "Escribe un correo válido.",
       "auth/missing-password": "Escribe una contraseña.",
       "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
+      "auth/operation-not-allowed": "El acceso con correo está desactivado: en Firebase ve a Authentication → Sign-in method y activa Correo/contraseña.",
+      "auth/invalid-credential": "Correo o contraseña incorrectos.",
       "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
     };
 
@@ -373,6 +376,7 @@
         }
         window.location.replace("pagina.html?modo=sesion");
       } catch (error) {
+        console.error("Firebase:", error.code);
         errorEl.textContent = MESSAGES[error.code] || "No se pudo crear la cuenta. Inténtalo de nuevo.";
       }
     });
