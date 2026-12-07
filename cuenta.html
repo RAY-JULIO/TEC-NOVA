@@ -107,52 +107,21 @@
       animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
     }
 
-    .form {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      width: 100%;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .field span {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
+    .hint {
+      margin: 0 0 30px;
+      font-size: 0.95rem;
       color: #8a8578;
     }
 
-    .field input {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      color: #f5f0e6;
-      font-family: inherit;
-      font-size: 1.05rem;
-      padding: 8px 2px;
-      outline: none;
-      transition: border-color 140ms ease;
-    }
-
-    .field input:focus {
-      border-bottom-color: #d4af37;
-    }
-
     .alert {
-      margin: 0;
+      margin: 0 0 22px;
       font-size: 0.95rem;
       color: #c96b5f;
       min-height: 1.2em;
     }
 
     .status {
-      margin: 0;
+      margin: 22px 0 0;
       font-size: 0.95rem;
       color: #d4af37;
       min-height: 1.2em;
@@ -188,21 +157,9 @@
       background: transparent;
     }
 
-    .recover {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #8a8578;
-    }
-
-    .recover a {
-      color: #d4af37;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-      transition: border-color 140ms ease;
-    }
-
-    .recover a:hover {
-      border-color: #d4af37;
+    .button[disabled] {
+      opacity: 0.5;
+      cursor: default;
     }
 
     .logged {
@@ -224,7 +181,7 @@
     }
 
     .trust {
-      margin: 28px 0 0;
+      margin: 34px 0 0;
       font-size: 0.85rem;
       letter-spacing: 0.06em;
       color: #6b665c;
@@ -249,7 +206,7 @@
     }
 
     .rise--title { animation-delay: 0ms; }
-    .rise--form { animation-delay: 480ms; }
+    .rise--body { animation-delay: 480ms; }
     .rise--footer { animation-delay: 640ms; }
 
     .fade {
@@ -306,51 +263,37 @@
       <button id="logout" class="button button--quiet" type="button">Cerrar sesión</button>
     </section>
 
-    <form id="signup" class="form rise rise--form">
-      <label class="field">
-        <span>Nombre completo</span>
-        <input id="name" type="text" required autocomplete="name" />
-      </label>
-      <label class="field">
-        <span>Correo electrónico</span>
-        <input id="email" type="email" required autocomplete="email" />
-      </label>
-      <label class="field">
-        <span>Contraseña</span>
-        <input id="password" type="password" required minlength="6" autocomplete="new-password" />
-      </label>
-      <label class="field">
-        <span>Confirmar contraseña</span>
-        <input id="confirm" type="password" required minlength="6" autocomplete="new-password" />
-      </label>
+    <section id="entry" class="rise rise--body">
+      <p class="hint">Usa tu Gmail y entras directo, sin contraseña.</p>
       <p id="error" class="alert" role="alert"></p>
-      <button class="button" type="submit">Crear cuenta</button>
+      <button id="google" class="button" type="button">Continuar con Google</button>
       <p id="info" class="status" role="status"></p>
-      <p class="recover">¿Ya tienes cuenta y no puedes entrar? <a href="#" id="reset">Recuperar contraseña</a></p>
-      <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
-    </form>
+    </section>
+
+    <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
   </main>
 
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
 
   <script type="module">
-    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
 
     const loggedSection = document.getElementById("logged");
     const loggedEmail = document.getElementById("logged-email");
-    const signupForm = document.getElementById("signup");
+    const entrySection = document.getElementById("entry");
+    const googleButton = document.getElementById("google");
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        loggedEmail.textContent = user.email || "tu cuenta";
+        loggedEmail.textContent = user.displayName || user.email || "tu cuenta";
         loggedSection.hidden = false;
-        signupForm.hidden = true;
+        entrySection.hidden = true;
       } else {
         loggedSection.hidden = true;
-        signupForm.hidden = false;
+        entrySection.hidden = false;
       }
     });
 
@@ -363,61 +306,26 @@
     const infoEl = document.getElementById("info");
 
     const MESSAGES = {
-      "auth/email-already-in-use": "Ya existe una cuenta con ese correo. Usa la opción de recuperar contraseña.",
-      "auth/weak-password": "La contraseña debe tener al menos 6 caracteres.",
-      "auth/invalid-email": "Escribe un correo válido.",
-      "auth/missing-password": "Escribe una contraseña.",
-      "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
-      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
+      "auth/popup-blocked": "Tu navegador bloqueó la ventana de Google. Permite las ventanas emergentes e inténtalo de nuevo.",
+      "auth/popup-closed-by-request": "Cerraste la ventana antes de terminar. Inténtalo de nuevo.",
+      "auth/cancelled-popup-request": "Cerraste la ventana antes de terminar. Inténtalo de nuevo.",
+      "auth/operation-not-allowed": "El acceso con Google está desactivado: en Firebase ve a Authentication → Sign-in method y activa Google.",
       "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
-      "auth/operation-not-allowed": "El acceso con correo está desactivado: en Firebase ve a Authentication → Sign-in method y activa Correo/contraseña.",
-      "auth/invalid-credential": "Correo o contraseña incorrectos.",
+      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
     };
 
-    signupForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    googleButton.addEventListener("click", async () => {
       errorEl.textContent = "";
       infoEl.textContent = "";
-
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const confirm = document.getElementById("confirm").value;
-
-      if (password !== confirm) {
-        errorEl.textContent = "Las contraseñas no coinciden.";
-        return;
-      }
+      googleButton.disabled = true;
 
       try {
-        const credential = await createUserWithEmailAndPassword(auth, email, password);
-        if (name) {
-          await updateProfile(credential.user, { displayName: name });
-        }
+        await signInWithPopup(auth, new GoogleAuthProvider());
         window.location.replace("pagina.html?modo=sesion");
       } catch (error) {
         console.error("Firebase:", error.code);
-        errorEl.textContent = MESSAGES[error.code] || "No se pudo crear la cuenta. Inténtalo de nuevo.";
-      }
-    });
-
-    document.getElementById("reset").addEventListener("click", async (event) => {
-      event.preventDefault();
-      errorEl.textContent = "";
-      infoEl.textContent = "";
-
-      const email = document.getElementById("email").value.trim();
-      if (!email) {
-        errorEl.textContent = "Escribe tu correo arriba y vuelve a picar aquí.";
-        return;
-      }
-
-      try {
-        await sendPasswordResetEmail(auth, email);
-        infoEl.textContent = "Te enviamos un correo para recuperar tu contraseña.";
-      } catch (error) {
-        console.error("Firebase:", error.code);
-        errorEl.textContent = MESSAGES[error.code] || "No pudimos enviar el correo de recuperación.";
+        errorEl.textContent = MESSAGES[error.code] || "No se pudo continuar con Google. Inténtalo de nuevo.";
+        googleButton.disabled = false;
       }
     });
 
