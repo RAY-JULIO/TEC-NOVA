@@ -6,7 +6,7 @@ export const firebaseConfig = {
   projectId: "tecnova-b88d6",
   storageBucket: "tecnova-b88d6.firebasestorage.app",
   messagingSenderId: "472421367889",
-  appId: "1:472421367889:web:e57a4bacc8aba6342a3870",
+  appId: "1:472421367889:web:96ff88bff55571352a3870",
 };
 
 export const app = initializeApp(firebaseConfig);
