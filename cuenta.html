@@ -144,20 +144,6 @@
       border-bottom-color: #d4af37;
     }
 
-    .alert {
-      margin: 0;
-      font-size: 0.95rem;
-      color: #c96b5f;
-      min-height: 1.2em;
-    }
-
-    .status {
-      margin: 0;
-      font-size: 0.95rem;
-      color: #d4af37;
-      min-height: 1.2em;
-    }
-
     .button {
       font-family: inherit;
       font-size: 0.95rem;
@@ -276,9 +262,7 @@
         <span>Gmail</span>
         <input id="email" type="email" required autocomplete="email" />
       </label>
-      <p id="error" class="alert" role="alert"></p>
       <button class="button" type="submit">Entrar</button>
-      <p id="info" class="status" role="status"></p>
       <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
     </form>
   </main>
@@ -286,7 +270,7 @@
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
 
   <script type="module">
-    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
@@ -301,17 +285,6 @@
       }
     });
 
-    const errorEl = document.getElementById("error");
-    const infoEl = document.getElementById("info");
-
-    const MESSAGES = {
-      "auth/invalid-email": "Escribe un Gmail válido.",
-      "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
-      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
-      "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
-      "auth/operation-not-allowed": "El acceso con correo está desactivado: en Firebase ve a Authentication → Sign-in method y activa Correo/contraseña.",
-    };
-
     function strongKey() {
       const chars = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       const bytes = crypto.getRandomValues(new Uint8Array(24));
@@ -320,39 +293,20 @@
 
     entryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      errorEl.textContent = "";
-      infoEl.textContent = "";
 
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
-
-      if (!email.endsWith("@gmail.com")) {
-        errorEl.textContent = "Escribe tu dirección de Gmail (termina en @gmail.com).";
-        return;
-      }
 
       try {
         const credential = await createUserWithEmailAndPassword(auth, email, strongKey());
         if (name) {
           await updateProfile(credential.user, { displayName: name });
         }
-        window.location.replace("pagina.html?modo=sesion");
       } catch (error) {
         console.error("Firebase:", error.code);
-        if (error.code === "auth/email-already-in-use") {
-          try {
-            await sendPasswordResetEmail(auth, email, {
-              url: window.location.origin + window.location.pathname.replace("cuenta.html", "pagina.html") + "?modo=sesion",
-            });
-            infoEl.textContent = "Ya tienes sesión creada con ese Gmail. Te enviamos un enlace a tu correo: ábrelo y quedas dentro.";
-          } catch (resetError) {
-            console.error("Firebase:", resetError.code);
-            errorEl.textContent = "Ya existe una sesión con ese Gmail y no pudimos enviarte el enlace. Inténtalo de nuevo.";
-          }
-          return;
-        }
-        errorEl.textContent = MESSAGES[error.code] || "No se pudo crear la sesión. Inténtalo de nuevo.";
       }
+
+      window.location.replace("pagina.html?modo=sesion");
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
