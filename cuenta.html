@@ -158,6 +158,42 @@
       min-height: 1.2em;
     }
 
+    .logged {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .logged__email {
+      margin: 0;
+      font-size: 1rem;
+      color: #8a8578;
+    }
+
+    .logged__email span {
+      color: #f5f0e6;
+    }
+
+    .signup__logout {
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a8578;
+      background: transparent;
+      border: 1px solid rgba(138, 133, 120, 0.35);
+      padding: 15px 30px;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .signup__logout:hover {
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
     .signup__recover {
       margin: 0;
       font-size: 0.9rem;
@@ -243,6 +279,14 @@
   <main class="signup">
     <h1 class="signup__title rise rise--title">Crear cuenta</h1>
     <div class="signup__line"></div>
+    <section id="logged-section" class="logged" hidden>
+      <h2 class="signup__title">Ya tienes sesión</h2>
+      <div class="signup__line"></div>
+      <p class="logged__email">Estás dentro como <span id="logged-email"></span></p>
+      <a class="signup__submit" href="pagina.html?modo=sesion">Ir a la página</a>
+      <button id="logout-button" class="signup__logout" type="button">Cerrar sesión</button>
+    </section>
+
     <form id="signup-form" class="signup__form rise rise--form">
       <label class="signup__field">
         <span>Nombre completo</span>
@@ -268,15 +312,29 @@
   </main>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
   <script type="module">
-    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
 
+    const loggedSection = document.getElementById("logged-section");
+    const loggedEmail = document.getElementById("logged-email");
+    const signupForm = document.getElementById("signup-form");
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        window.location.replace("pagina.html?modo=sesion");
+        loggedEmail.textContent = user.email || "tu cuenta";
+        loggedSection.hidden = false;
+        signupForm.hidden = true;
+      } else {
+        loggedSection.hidden = true;
+        signupForm.hidden = false;
       }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace("index.html");
     });
 
     const form = document.getElementById("signup-form");
