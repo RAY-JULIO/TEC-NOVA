@@ -79,17 +79,17 @@
     .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
     .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
 
-    .signup {
+    .panel {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       padding: 24px;
-      width: min(360px, 100%);
+      width: min(380px, 100%);
       position: relative;
     }
 
-    .signup__title {
+    .panel__title {
       margin: 0;
       font-size: clamp(1.9rem, 5vw, 2.8rem);
       font-weight: 500;
@@ -97,38 +97,38 @@
       letter-spacing: 0.14em;
     }
 
-    .signup__line {
+    .panel__line {
       width: 40px;
       height: 1px;
-      margin: 24px 0 36px;
+      margin: 24px 0 34px;
       background: #d4af37;
       transform-origin: left center;
       transform: scaleX(0);
       animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
     }
 
-    .signup__form {
+    .form {
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 24px;
       width: 100%;
     }
 
-    .signup__field {
+    .field {
       display: flex;
       flex-direction: column;
       gap: 8px;
       text-align: left;
     }
 
-    .signup__field span {
+    .field span {
       font-size: 0.72rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: #8a8578;
     }
 
-    .signup__field input {
+    .field input {
       background: transparent;
       border: none;
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -140,22 +140,69 @@
       transition: border-color 140ms ease;
     }
 
-    .signup__field input:focus {
+    .field input:focus {
       border-bottom-color: #d4af37;
     }
 
-    .signup__error {
+    .alert {
       margin: 0;
       font-size: 0.95rem;
       color: #c96b5f;
       min-height: 1.2em;
     }
 
-    .signup__info {
+    .status {
       margin: 0;
       font-size: 0.95rem;
       color: #d4af37;
       min-height: 1.2em;
+    }
+
+    .button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid #d4af37;
+      padding: 15px 30px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .button:hover {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .button--quiet {
+      color: #8a8578;
+      border-color: rgba(138, 133, 120, 0.35);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .button--quiet:hover {
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.5);
+      background: transparent;
+    }
+
+    .recover {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #8a8578;
+    }
+
+    .recover a {
+      color: #d4af37;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      transition: border-color 140ms ease;
+    }
+
+    .recover a:hover {
+      border-color: #d4af37;
     }
 
     .logged {
@@ -176,56 +223,11 @@
       color: #f5f0e6;
     }
 
-    .signup__logout {
-      font-family: inherit;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #8a8578;
-      background: transparent;
-      border: 1px solid rgba(138, 133, 120, 0.35);
-      padding: 15px 30px;
-      cursor: pointer;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-
-    .signup__logout:hover {
-      color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.5);
-    }
-
-    .signup__recover {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #8a8578;
-    }
-
-    .signup__recover a {
-      color: #d4af37;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-      transition: border-color 140ms ease;
-    }
-
-    .signup__recover a:hover {
-      border-color: #d4af37;
-    }
-
-    .signup__submit {
-      font-family: inherit;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #d4af37;
-      background: transparent;
-      border: 1px solid #d4af37;
-      padding: 15px 30px;
-      cursor: pointer;
-      transition: background-color 140ms ease;
-    }
-
-    .signup__submit:hover {
-      background: rgba(212, 175, 55, 0.08);
+    .trust {
+      margin: 28px 0 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: #6b665c;
     }
 
     .footer {
@@ -250,6 +252,11 @@
     .rise--form { animation-delay: 480ms; }
     .rise--footer { animation-delay: 640ms; }
 
+    .fade {
+      opacity: 0;
+      animation: fade 800ms ease 100ms forwards;
+    }
+
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -258,14 +265,24 @@
       to { transform: scaleX(1); }
     }
 
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .rise {
+      .rise, .fade {
         animation: none;
         opacity: 1;
         transform: none;
       }
-      .signup__line { animation: none; transform: none; }
-      .signup__submit { transition: none; }
+      .panel__line { animation: none; transform: none; }
+      .button { transition: none; }
+    }
+
+    @media (max-width: 480px) {
+      .frame { inset: 14px; }
+      .footer { bottom: 30px; }
+      .button { padding: 14px 24px; }
     }
   </style>
 </head>
@@ -276,50 +293,55 @@
   <div class="corner corner--tr"></div>
   <div class="corner corner--bl"></div>
   <div class="corner corner--br"></div>
-  <main class="signup">
-    <h1 class="signup__title rise rise--title">Crear cuenta</h1>
-    <div class="signup__line"></div>
-    <section id="logged-section" class="logged" hidden>
-      <h2 class="signup__title">Ya tienes sesión</h2>
-      <div class="signup__line"></div>
+
+  <main class="panel">
+    <h1 class="panel__title rise rise--title">Crear cuenta</h1>
+    <div class="panel__line"></div>
+
+    <section id="logged" class="logged" hidden>
+      <h2 class="panel__title">Ya tienes sesión</h2>
+      <div class="panel__line"></div>
       <p class="logged__email">Estás dentro como <span id="logged-email"></span></p>
-      <a class="signup__submit" href="pagina.html?modo=sesion">Ir a la página</a>
-      <button id="logout-button" class="signup__logout" type="button">Cerrar sesión</button>
+      <a class="button" href="pagina.html?modo=sesion">Ir a la página</a>
+      <button id="logout" class="button button--quiet" type="button">Cerrar sesión</button>
     </section>
 
-    <form id="signup-form" class="signup__form rise rise--form">
-      <label class="signup__field">
+    <form id="signup" class="form rise rise--form">
+      <label class="field">
         <span>Nombre completo</span>
         <input id="name" type="text" required autocomplete="name" />
       </label>
-      <label class="signup__field">
+      <label class="field">
         <span>Correo electrónico</span>
         <input id="email" type="email" required autocomplete="email" />
       </label>
-      <label class="signup__field">
+      <label class="field">
         <span>Contraseña</span>
         <input id="password" type="password" required minlength="6" autocomplete="new-password" />
       </label>
-      <label class="signup__field">
+      <label class="field">
         <span>Confirmar contraseña</span>
         <input id="confirm" type="password" required minlength="6" autocomplete="new-password" />
       </label>
-      <p id="error" class="signup__error" role="alert"></p>
-      <button class="signup__submit" type="submit">Crear cuenta</button>
-      <p id="info" class="signup__info" role="status"></p>
-      <p class="signup__recover">¿Ya tienes cuenta y no puedes entrar? <a href="#" id="reset-link">Recuperar contraseña</a></p>
+      <p id="error" class="alert" role="alert"></p>
+      <button class="button" type="submit">Crear cuenta</button>
+      <p id="info" class="status" role="status"></p>
+      <p class="recover">¿Ya tienes cuenta y no puedes entrar? <a href="#" id="reset">Recuperar contraseña</a></p>
+      <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
     </form>
   </main>
+
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
+
   <script type="module">
     import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
 
-    const loggedSection = document.getElementById("logged-section");
+    const loggedSection = document.getElementById("logged");
     const loggedEmail = document.getElementById("logged-email");
-    const signupForm = document.getElementById("signup-form");
+    const signupForm = document.getElementById("signup");
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -332,13 +354,11 @@
       }
     });
 
-    document.getElementById("logout-button").addEventListener("click", async () => {
+    document.getElementById("logout").addEventListener("click", async () => {
       await signOut(auth);
       window.location.replace("index.html");
     });
 
-    const form = document.getElementById("signup-form");
-    const emailInput = document.getElementById("email");
     const errorEl = document.getElementById("error");
     const infoEl = document.getElementById("info");
 
@@ -348,19 +368,19 @@
       "auth/invalid-email": "Escribe un correo válido.",
       "auth/missing-password": "Escribe una contraseña.",
       "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
       "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
       "auth/operation-not-allowed": "El acceso con correo está desactivado: en Firebase ve a Authentication → Sign-in method y activa Correo/contraseña.",
       "auth/invalid-credential": "Correo o contraseña incorrectos.",
-      "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
     };
 
-    form.addEventListener("submit", async (event) => {
+    signupForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       errorEl.textContent = "";
       infoEl.textContent = "";
 
       const name = document.getElementById("name").value.trim();
-      const email = emailInput.value.trim();
+      const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
       const confirm = document.getElementById("confirm").value;
 
@@ -381,12 +401,12 @@
       }
     });
 
-    document.getElementById("reset-link").addEventListener("click", async (event) => {
+    document.getElementById("reset").addEventListener("click", async (event) => {
       event.preventDefault();
       errorEl.textContent = "";
       infoEl.textContent = "";
 
-      const email = emailInput.value.trim();
+      const email = document.getElementById("email").value.trim();
       if (!email) {
         errorEl.textContent = "Escribe tu correo arriba y vuelve a picar aquí.";
         return;
@@ -396,6 +416,7 @@
         await sendPasswordResetEmail(auth, email);
         infoEl.textContent = "Te enviamos un correo para recuperar tu contraseña.";
       } catch (error) {
+        console.error("Firebase:", error.code);
         errorEl.textContent = MESSAGES[error.code] || "No pudimos enviar el correo de recuperación.";
       }
     });
