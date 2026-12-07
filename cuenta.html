@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
-  <title>TecNova — Crear cuenta</title>
+  <title>TecNova — Crear sesión</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,21 +107,52 @@
       animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
     }
 
-    .hint {
-      margin: 0 0 30px;
-      font-size: 0.95rem;
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .field span {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
       color: #8a8578;
     }
 
+    .field input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f5f0e6;
+      font-family: inherit;
+      font-size: 1.05rem;
+      padding: 8px 2px;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .field input:focus {
+      border-bottom-color: #d4af37;
+    }
+
     .alert {
-      margin: 0 0 22px;
+      margin: 0;
       font-size: 0.95rem;
       color: #c96b5f;
       min-height: 1.2em;
     }
 
     .status {
-      margin: 22px 0 0;
+      margin: 0;
       font-size: 0.95rem;
       color: #d4af37;
       min-height: 1.2em;
@@ -132,7 +163,6 @@
       font-size: 0.95rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      text-decoration: none;
       color: #d4af37;
       background: transparent;
       border: 1px solid #d4af37;
@@ -143,18 +173,6 @@
 
     .button:hover {
       background: rgba(212, 175, 55, 0.08);
-    }
-
-    .button--quiet {
-      color: #8a8578;
-      border-color: rgba(138, 133, 120, 0.35);
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-
-    .button--quiet:hover {
-      color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.5);
-      background: transparent;
     }
 
     .button[disabled] {
@@ -180,8 +198,20 @@
       color: #f5f0e6;
     }
 
+    .button--quiet {
+      color: #8a8578;
+      border-color: rgba(138, 133, 120, 0.35);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .button--quiet:hover {
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.5);
+      background: transparent;
+    }
+
     .trust {
-      margin: 34px 0 0;
+      margin: 28px 0 0;
       font-size: 0.85rem;
       letter-spacing: 0.06em;
       color: #6b665c;
@@ -206,7 +236,7 @@
     }
 
     .rise--title { animation-delay: 0ms; }
-    .rise--body { animation-delay: 480ms; }
+    .rise--form { animation-delay: 480ms; }
     .rise--footer { animation-delay: 640ms; }
 
     .fade {
@@ -252,7 +282,7 @@
   <div class="corner corner--br"></div>
 
   <main class="panel">
-    <h1 class="panel__title rise rise--title">Crear cuenta</h1>
+    <h1 class="panel__title rise rise--title">Crear sesión</h1>
     <div class="panel__line"></div>
 
     <section id="logged" class="logged" hidden>
@@ -263,37 +293,42 @@
       <button id="logout" class="button button--quiet" type="button">Cerrar sesión</button>
     </section>
 
-    <section id="entry" class="rise rise--body">
-      <p class="hint">Usa tu Gmail y entras directo, sin contraseña.</p>
+    <form id="entry" class="form rise rise--form">
+      <label class="field">
+        <span>Nombre</span>
+        <input id="name" type="text" required autocomplete="name" />
+      </label>
+      <label class="field">
+        <span>Gmail</span>
+        <input id="email" type="email" required autocomplete="email" />
+      </label>
       <p id="error" class="alert" role="alert"></p>
-      <button id="google" class="button" type="button">Continuar con Google</button>
+      <button class="button" type="submit">Entrar</button>
       <p id="info" class="status" role="status"></p>
-    </section>
-
-    <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
+      <p class="trust">TecNova nunca te pedirá tu contraseña por mensaje.</p>
+    </form>
   </main>
 
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
 
   <script type="module">
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
 
     const loggedSection = document.getElementById("logged");
     const loggedEmail = document.getElementById("logged-email");
-    const entrySection = document.getElementById("entry");
-    const googleButton = document.getElementById("google");
+    const entryForm = document.getElementById("entry");
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
         loggedEmail.textContent = user.displayName || user.email || "tu cuenta";
         loggedSection.hidden = false;
-        entrySection.hidden = true;
+        entryForm.hidden = true;
       } else {
         loggedSection.hidden = true;
-        entrySection.hidden = false;
+        entryForm.hidden = false;
       }
     });
 
@@ -306,26 +341,53 @@
     const infoEl = document.getElementById("info");
 
     const MESSAGES = {
-      "auth/popup-blocked": "Tu navegador bloqueó la ventana de Google. Permite las ventanas emergentes e inténtalo de nuevo.",
-      "auth/popup-closed-by-request": "Cerraste la ventana antes de terminar. Inténtalo de nuevo.",
-      "auth/cancelled-popup-request": "Cerraste la ventana antes de terminar. Inténtalo de nuevo.",
-      "auth/operation-not-allowed": "El acceso con Google está desactivado: en Firebase ve a Authentication → Sign-in method y activa Google.",
-      "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
+      "auth/invalid-email": "Escribe un Gmail válido.",
+      "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
       "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
+      "auth/unauthorized-domain": "Este dominio no está autorizado: en Firebase ve a Authentication → Settings → Authorized domains y agrega ray-julio.github.io.",
+      "auth/operation-not-allowed": "El acceso con correo está desactivado: en Firebase ve a Authentication → Sign-in method y activa Correo/contraseña.",
     };
 
-    googleButton.addEventListener("click", async () => {
+    function strongKey() {
+      const chars = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = crypto.getRandomValues(new Uint8Array(24));
+      return Array.from(bytes, (b) => chars[b % chars.length]).join("") + "9x!";
+    }
+
+    entryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
       errorEl.textContent = "";
       infoEl.textContent = "";
-      googleButton.disabled = true;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!email.endsWith("@gmail.com")) {
+        errorEl.textContent = "Escribe tu dirección de Gmail (termina en @gmail.com).";
+        return;
+      }
 
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        const credential = await createUserWithEmailAndPassword(auth, email, strongKey());
+        if (name) {
+          await updateProfile(credential.user, { displayName: name });
+        }
         window.location.replace("pagina.html?modo=sesion");
       } catch (error) {
         console.error("Firebase:", error.code);
-        errorEl.textContent = MESSAGES[error.code] || "No se pudo continuar con Google. Inténtalo de nuevo.";
-        googleButton.disabled = false;
+        if (error.code === "auth/email-already-in-use") {
+          try {
+            await sendPasswordResetEmail(auth, email, {
+              url: window.location.origin + window.location.pathname.replace("cuenta.html", "pagina.html") + "?modo=sesion",
+            });
+            infoEl.textContent = "Ya tienes sesión creada con ese Gmail. Te enviamos un enlace a tu correo: ábrelo y quedas dentro.";
+          } catch (resetError) {
+            console.error("Firebase:", resetError.code);
+            errorEl.textContent = "Ya existe una sesión con ese Gmail y no pudimos enviarte el enlace. Inténtalo de nuevo.";
+          }
+          return;
+        }
+        errorEl.textContent = MESSAGES[error.code] || "No se pudo crear la sesión. Inténtalo de nuevo.";
       }
     });
 
