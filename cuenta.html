@@ -180,24 +180,6 @@
       cursor: default;
     }
 
-    .logged {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      width: 100%;
-    }
-
-    .logged__email {
-      margin: 0;
-      font-size: 1rem;
-      color: #8a8578;
-    }
-
-    .logged__email span {
-      color: #f5f0e6;
-    }
-
     .button--quiet {
       color: #8a8578;
       border-color: rgba(138, 133, 120, 0.35);
@@ -285,13 +267,6 @@
     <h1 class="panel__title rise rise--title">Crear sesión</h1>
     <div class="panel__line"></div>
 
-    <section id="logged" class="logged" hidden>
-      <h2 class="panel__title">Ya tienes sesión</h2>
-      <div class="panel__line"></div>
-      <p class="logged__email">Estás dentro como <span id="logged-email"></span></p>
-      <button id="logout" class="button button--quiet" type="button">Cerrar sesión</button>
-    </section>
-
     <form id="entry" class="form rise rise--form">
       <label class="field">
         <span>Nombre</span>
@@ -311,29 +286,19 @@
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
 
   <script type="module">
-    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
     const auth = getAuth(app);
 
-    const loggedSection = document.getElementById("logged");
-    const loggedEmail = document.getElementById("logged-email");
     const entryForm = document.getElementById("entry");
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        loggedEmail.textContent = user.displayName || user.email || "tu cuenta";
-        loggedSection.hidden = false;
-        entryForm.hidden = true;
+        window.location.replace("pagina.html?modo=sesion");
       } else {
-        loggedSection.hidden = true;
         entryForm.hidden = false;
       }
-    });
-
-    document.getElementById("logout").addEventListener("click", async () => {
-      await signOut(auth);
-      window.location.replace("index.html");
     });
 
     const errorEl = document.getElementById("error");
