@@ -15,6 +15,25 @@
       font-family: Georgia, "Times New Roman", serif;
     }
 
+    .logout-link {
+      position: fixed;
+      top: 24px;
+      left: 48px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a8578;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(138, 133, 120, 0.4);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .logout-link:hover {
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
     .mode {
       position: fixed;
       top: 20px;
@@ -30,10 +49,27 @@
 </head>
 <body>
   <span id="mode" class="mode">modo: invitado</span>
-  <script>
+  <a id="logout-link" class="logout-link" href="#" hidden>Cerrar sesión</a>
+  <script type="module">
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { app } from "./js/firebase-config.js";
+
+    const auth = getAuth(app);
+    const logoutLink = document.getElementById("logout-link");
+
     const params = new URLSearchParams(window.location.search);
     const modo = params.get("modo") === "sesion" ? "modo: sesión" : "modo: invitado";
     document.getElementById("mode").textContent = modo;
+
+    onAuthStateChanged(auth, (user) => {
+      logoutLink.hidden = !user;
+    });
+
+    logoutLink.addEventListener("click", async (event) => {
+      event.preventDefault();
+      await signOut(auth);
+      window.location.replace("index.html");
+    });
   </script>
 </body>
 </html>
