@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>TecNova — Contacto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #f5f0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    ::selection { background: rgba(212, 175, 55, 0.85); color: #0a0a0a; }
+    .frame { position: fixed; inset: 24px; border: 1px solid rgba(212, 175, 55, 0.3); pointer-events: none; }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: min(58vmin, 540px);
+      color: rgba(212, 175, 55, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+    .corner {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-color: #d4af37;
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+    }
+    .corner--tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
+    .corner--tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
+    .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
+    .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
+    .brand {
+      position: fixed;
+      top: 44px;
+      left: 56px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #d4af37;
+      text-decoration: none;
+      z-index: 2;
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      width: min(520px, 100%);
+      position: relative;
+    }
+    .panel__overline {
+      margin: 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #8a8578;
+    }
+    .panel__title {
+      margin: 14px 0 0;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 500;
+      color: #d4af37;
+      letter-spacing: 0.14em;
+    }
+    .panel__line {
+      width: 40px;
+      height: 1px;
+      margin: 26px 0 30px;
+      background: #d4af37;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+    .panel__text {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #8a8578;
+    }
+    .back {
+      margin-top: 38px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(138, 133, 120, 0.4);
+      padding-bottom: 4px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .back:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
+    .footer {
+      position: fixed;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #6b665c;
+      pointer-events: none;
+    }
+    .rise {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rise--overline { animation-delay: 0ms; }
+    .rise--title { animation-delay: 120ms; }
+    .rise--text { animation-delay: 480ms; }
+    .rise--footer { animation-delay: 640ms; }
+    .fade { opacity: 0; animation: fade 800ms ease 100ms forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .fade { animation: none; opacity: 1; transform: none; }
+      .panel__line { animation: none; transform: none; }
+      .back { transition: none; }
+    }
+    @media (max-width: 480px) {
+      .frame { inset: 14px; }
+      .brand { top: 36px; left: 32px; }
+      .footer { bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark fade" aria-hidden="true">TN</div>
+  <div class="frame"></div>
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+  <a class="brand" href="index.html">TecNova</a>
+  <main class="panel">
+    <p class="panel__overline rise rise--overline">TecNova</p>
+    <h1 class="panel__title rise rise--title">Contacto</h1>
+    <div class="panel__line"></div>
+    <p class="panel__text rise rise--text">Escríbenos para pedir cualquier producto del catálogo o para resolver cualquier duda. Muy pronto aquí: el correo y el WhatsApp de TecNova.</p>
+    <a class="back rise rise--text" href="index.html">Volver a la portada</a>
+  </main>
+  <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
