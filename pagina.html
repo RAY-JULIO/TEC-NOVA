@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
-  <title>TecNova</title>
+  <title>TecNova — Catálogo</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" />
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -22,7 +21,6 @@
       justify-content: center;
       font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     }
-
     body::before {
       content: "";
       position: fixed;
@@ -30,7 +28,6 @@
       pointer-events: none;
       background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
     }
-
     body::after {
       content: "";
       position: fixed;
@@ -39,19 +36,8 @@
       opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-
-    ::selection {
-      background: rgba(212, 175, 55, 0.85);
-      color: #0a0a0a;
-    }
-
-    .frame {
-      position: fixed;
-      inset: 24px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      pointer-events: none;
-    }
-
+    ::selection { background: rgba(212, 175, 55, 0.85); color: #0a0a0a; }
+    .frame { position: fixed; inset: 24px; border: 1px solid rgba(212, 175, 55, 0.3); pointer-events: none; }
     .watermark {
       position: fixed;
       inset: 0;
@@ -63,7 +49,6 @@
       pointer-events: none;
       user-select: none;
     }
-
     .corner {
       position: fixed;
       width: 14px;
@@ -73,12 +58,22 @@
       border-width: 0;
       pointer-events: none;
     }
-
     .corner--tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
     .corner--tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
     .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
     .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
-
+    .brand {
+      position: fixed;
+      top: 44px;
+      left: 56px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #d4af37;
+      text-decoration: none;
+      z-index: 2;
+    }
     .mode {
       position: fixed;
       top: 44px;
@@ -91,27 +86,58 @@
       padding: 8px 14px;
       z-index: 2;
     }
-
-    .logout-link {
+    .corner-btn {
       position: fixed;
-      top: 52px;
-      left: 56px;
+      bottom: 40px;
       font-family: inherit;
       font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: #8a8578;
       text-decoration: none;
-      border-bottom: 1px solid rgba(138, 133, 120, 0.4);
-      transition: color 140ms ease, border-color 140ms ease;
+      color: #8a8578;
+      background: transparent;
+      border: 1px solid rgba(138, 133, 120, 0.35);
+      padding: 11px 18px;
+      cursor: pointer;
       z-index: 2;
+      transition: color 140ms ease, border-color 140ms ease;
     }
-
-    .logout-link:hover {
-      color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.5);
+    .corner-btn:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
+    .corner-btn--left { left: 56px; }
+    .corner-btn--right { right: 56px; color: #d4af37; border-color: rgba(212, 175, 55, 0.45); }
+    .corner-btn--right:hover { background: rgba(212, 175, 55, 0.08); }
+    .footer {
+      position: fixed;
+      bottom: 46px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #6b665c;
+      pointer-events: none;
+      z-index: 1;
     }
-
+    .rise {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .fade { opacity: 0; animation: fade 800ms ease 100ms forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .fade { animation: none; opacity: 1; transform: none; }
+      .corner-btn { transition: none; }
+    }
+    @media (max-width: 480px) {
+      .frame { inset: 14px; }
+      .brand { top: 36px; left: 32px; }
+      .mode { top: 36px; right: 32px; }
+      .corner-btn--left { left: 30px; bottom: 28px; }
+      .corner-btn--right { right: 30px; bottom: 28px; }
+      .footer { display: none; }
+    }
     .catalog {
       display: flex;
       flex-direction: column;
@@ -120,8 +146,8 @@
       padding: 24px;
       width: min(640px, 100%);
       position: relative;
+      z-index: 1;
     }
-
     .catalog__overline {
       margin: 0;
       font-size: 0.72rem;
@@ -129,7 +155,6 @@
       text-transform: uppercase;
       color: #8a8578;
     }
-
     .catalog__title {
       margin: 14px 0 0;
       font-size: clamp(1.9rem, 5vw, 2.8rem);
@@ -137,7 +162,6 @@
       color: #d4af37;
       letter-spacing: 0.14em;
     }
-
     .catalog__line {
       width: 40px;
       height: 1px;
@@ -147,7 +171,7 @@
       transform: scaleX(0);
       animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
     }
-
+    @keyframes grow { to { transform: scaleX(1); } }
     .product {
       display: flex;
       align-items: baseline;
@@ -156,19 +180,17 @@
       text-align: left;
       padding: 30px 4px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      text-decoration: none;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
-
-    .product--last {
-      border-bottom: none;
-    }
-
+    .product:hover { border-bottom-color: rgba(212, 175, 55, 0.45); background: rgba(212, 175, 55, 0.03); }
+    .product--last { border-bottom: none; }
     .product__index {
       font-size: 0.8rem;
       letter-spacing: 0.2em;
       color: #d4af37;
       min-width: 30px;
     }
-
     .product__name {
       margin: 0;
       font-size: clamp(1.25rem, 3.2vw, 1.6rem);
@@ -176,17 +198,19 @@
       color: #f5f0e6;
       letter-spacing: 0.04em;
     }
-
     .product__desc {
       margin: 6px 0 0;
       font-size: 1rem;
       color: #8a8578;
       letter-spacing: 0.02em;
     }
-
-    .product__tag {
-      display: inline-block;
+    .product__meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-top: 12px;
+    }
+    .product__tag {
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
@@ -194,65 +218,118 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       padding: 5px 12px;
     }
-
-    .footer {
+    .product__price {
+      margin-left: auto;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #d4af37;
+      white-space: nowrap;
+    }
+    .trust {
+      margin: 34px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #8a8578;
+    }
+    .trust span::before { content: "— "; color: #d4af37; }
+    .hello {
       position: fixed;
-      bottom: 44px;
-      left: 0;
-      right: 0;
+      inset: 0;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      color: #6b665c;
-      pointer-events: none;
+      padding: 24px;
+      z-index: 3;
+      opacity: 1;
+      transition: opacity 500ms ease;
     }
-
-    .rise {
+    .hello--bye { opacity: 0; pointer-events: none; }
+    .hello__hi {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 3.6rem);
+      font-weight: 500;
+      color: #d4af37;
+      letter-spacing: 0.1em;
+    }
+    .hello__ask {
+      margin: 18px 0 0;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: #8a8578;
+      letter-spacing: 0.06em;
+    }
+    .hello[hidden] { display: none; }
+    .account {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
       opacity: 0;
-      transform: translateY(8px);
-      animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fade 400ms ease forwards;
     }
-
-    .rise--overline { animation-delay: 0ms; }
-    .rise--title { animation-delay: 120ms; }
-    .rise--one { animation-delay: 480ms; }
-    .rise--two { animation-delay: 620ms; }
-    .rise--footer { animation-delay: 760ms; }
-
-    .fade {
-      opacity: 0;
-      animation: fade 800ms ease 100ms forwards;
+    .account[hidden] { display: none; }
+    .account__card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 44px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      width: min(360px, calc(100% - 48px));
+      background: #0a0a0a;
     }
-
-    @keyframes rise {
-      to { opacity: 1; transform: translateY(0); }
+    .account__title {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #d4af37;
+      letter-spacing: 0.14em;
     }
-
-    @keyframes grow {
-      to { transform: scaleX(1); }
+    .account__name {
+      margin: 26px 0 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #f5f0e6;
+      letter-spacing: 0.06em;
+      overflow-wrap: anywhere;
     }
-
-    @keyframes fade {
-      to { opacity: 1; }
+    .account__email {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      color: #8a8578;
+      overflow-wrap: anywhere;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rise, .fade {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-      .catalog__line { animation: none; transform: none; }
-      .logout-link { transition: none; }
+    .account__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 34px;
+      width: 100%;
     }
-
-    @media (max-width: 480px) {
-      .frame { inset: 14px; }
-      .mode { top: 36px; right: 32px; }
-      .logout-link { top: 44px; left: 34px; }
-      .footer { bottom: 30px; }
-      .product { gap: 18px; padding: 24px 0; }
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid #d4af37;
+      padding: 14px 26px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
     }
+    .btn:hover { background: rgba(212, 175, 55, 0.08); }
+    .btn--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
+    .btn--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
   </style>
 </head>
 <body>
@@ -262,57 +339,118 @@
   <div class="corner corner--tr"></div>
   <div class="corner corner--bl"></div>
   <div class="corner corner--br"></div>
-
+  <a class="brand" href="index.html">TecNova</a>
   <span id="mode" class="mode">modo: invitado</span>
-  <a id="logout-link" class="logout-link" href="#" hidden>Cerrar sesión</a>
 
   <main class="catalog">
     <p class="catalog__overline rise rise--overline">TecNova</p>
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
 
-    <article class="product rise rise--one">
+    <a class="product rise rise--one" href="producto-air.html">
       <span class="product__index">01</span>
       <div>
         <h2 class="product__name">Audífonos Bluetooth TecNova Air</h2>
         <p class="product__desc">Audífonos inalámbricos con micrófono y 20 horas de batería.</p>
-        <span class="product__tag">Audio</span>
+        <span class="product__meta"><span class="product__tag">Audio</span></span>
       </div>
-    </article>
+      <span class="product__price">$300</span>
+    </a>
 
-    <article class="product product--last rise rise--two">
+    <a class="product rise rise--two" href="producto-boom.html">
       <span class="product__index">02</span>
       <div>
         <h2 class="product__name">Parlante Bluetooth TecNova Boom</h2>
         <p class="product__desc">Parlante portátil resistente al agua con sonido potente.</p>
-        <span class="product__tag">Audio</span>
+        <span class="product__meta"><span class="product__tag">Audio</span></span>
       </div>
-    </article>
+      <span class="product__price">$300</span>
+    </a>
+
+    <a class="product product--last rise rise--three" href="proximamente.html">
+      <span class="product__index">03</span>
+      <div>
+        <h2 class="product__name">Próximamente</h2>
+        <p class="product__desc">Nuevos productos en camino para este catálogo.</p>
+        <span class="product__meta"><span class="product__tag">Muy pronto</span></span>
+      </div>
+    </a>
+
+    <div class="trust rise rise--trust">
+      <span>Compra directa con TecNova, sin intermediarios</span>
+      <span>Acordamos entrega y pago contigo, por WhatsApp</span>
+      <span>Productos seleccionados uno por uno</span>
+    </div>
   </main>
 
-  <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
+  <button id="account-btn" class="corner-btn corner-btn--left" type="button">Mi cuenta</button>
+  <a class="corner-btn corner-btn--right" target="_blank" rel="noopener" href="https://wa.me/526131413525?text=Hola%20TecNova%2C%20quiero%20hacer%20un%20pedido.">WhatsApp</a>
+
+  <section id="account" class="account" hidden>
+    <div class="account__card">
+      <h2 class="account__title">Mi cuenta</h2>
+      <p class="account__name" id="account-name">—</p>
+      <p class="account__email" id="account-email">—</p>
+      <div class="account__actions">
+        <button id="logout" class="btn" type="button">Cerrar sesión</button>
+        <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="hello" class="hello" hidden>
+    <h2 class="hello__hi" id="hello-name">Hola</h2>
+    <p class="hello__ask" id="hello-ask">¿Hoy qué vamos a encargar?</p>
+  </div>
 
   <script type="module">
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
     const auth = getAuth(app);
-    const logoutLink = document.getElementById("logout-link");
-
     const params = new URLSearchParams(window.location.search);
     const modo = params.get("modo") === "sesion" ? "modo: sesión" : "modo: invitado";
     document.getElementById("mode").textContent = modo;
 
+    const accountPanel = document.getElementById("account");
+    const accountName = document.getElementById("account-name");
+    const accountEmail = document.getElementById("account-email");
+    const logoutBtn = document.getElementById("logout");
+
+    let currentUser = null;
+
     onAuthStateChanged(auth, (user) => {
-      logoutLink.hidden = !user;
+      currentUser = user;
+      accountName.textContent = user ? (user.displayName || "Mi cuenta") : "Invitado";
+      accountEmail.textContent = user ? (user.email || "") : "Sin sesión guardada";
+      logoutBtn.textContent = user ? "Cerrar sesión" : "Crear sesión";
+      logoutBtn.dataset.mode = user ? "logout" : "signup";
+      if (user && modo === "modo: sesión" && !sessionStorage.getItem("tn-hola")) {
+        sessionStorage.setItem("tn-hola", "1");
+        const h = new Date().getHours();
+        const saludo = h < 12 ? "Buenos días" : (h < 19 ? "Buenas tardes" : "Buenas noches");
+        const nombre = user.displayName ? user.displayName.split(" ")[0] : "";
+        document.getElementById("hello-name").textContent = "Hola" + (nombre ? ", " + nombre : "");
+        document.getElementById("hello-ask").textContent = saludo + " — ¿hoy qué vamos a encargar?";
+        const hello = document.getElementById("hello");
+        hello.hidden = false;
+        setTimeout(() => {
+          hello.classList.add("hello--bye");
+          setTimeout(() => { hello.hidden = true; }, 600);
+        }, 2600);
+      }
     });
 
-    logoutLink.addEventListener("click", async (event) => {
-      event.preventDefault();
-      await signOut(auth);
-      window.location.replace("index.html");
+    document.getElementById("account-btn").addEventListener("click", () => { accountPanel.hidden = false; });
+    document.getElementById("account-close").addEventListener("click", () => { accountPanel.hidden = true; });
+
+    logoutBtn.addEventListener("click", async () => {
+      if (logoutBtn.dataset.mode === "logout") {
+        await signOut(auth);
+        window.location.replace("index.html");
+      } else {
+        window.location.href = "cuenta.html";
+      }
     });
   </script>
 </body>
