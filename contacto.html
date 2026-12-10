@@ -118,6 +118,36 @@
       line-height: 1.7;
       color: #8a8578;
     }
+    .contact-list {
+      list-style: none;
+      margin: 30px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+    .contact__row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 1.05rem;
+    }
+    .contact__label {
+      min-width: 110px;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #6b665c;
+    }
+    .contact__row a {
+      color: #f5f0e6;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding-bottom: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .contact__row a:hover { color: #d4af37; border-color: #d4af37; }
     .back {
       margin-top: 38px;
       font-family: inherit;
@@ -222,7 +252,17 @@
     <p class="panel__overline rise rise--overline">TecNova</p>
     <h1 class="panel__title rise rise--title">Contacto</h1>
     <div class="panel__line"></div>
-    <p class="panel__text rise rise--text">Escríbenos para pedir cualquier producto del catálogo o para resolver cualquier duda. Muy pronto aquí: el correo y el WhatsApp de TecNova.</p>
+    <p class="panel__text rise rise--text">Escríbenos para pedir cualquier producto del catálogo o para resolver cualquier duda. Trato directo con TecNova.</p>
+    <ul class="contact-list rise rise--text">
+      <li class="contact__row">
+        <span class="contact__label">Conéctate</span>
+        <a href="https://wa.me/526131413525?text=Hola%20TecNova%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">613 141 3525</a>
+      </li>
+      <li class="contact__row">
+        <span class="contact__label">Ubicación</span>
+        <a href="https://maps.app.goo.gl/a1CrQUtUSuSGUYWeA" target="_blank" rel="noopener">Ver ubicación en Google Maps</a>
+      </li>
+    </ul>
     <a class="back rise rise--text" href="index.html">Volver a la portada</a>
   </main>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
