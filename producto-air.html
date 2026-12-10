@@ -449,6 +449,7 @@
         b.textContent = open ? "Ocultar características" : "Características";
       });
     })();
+  </script>
   <script>
     (function () {
       var wa = document.querySelector(".btn--wa");
@@ -470,12 +471,17 @@
       if (sb) {
         sb.addEventListener("click", function () {
           var data = { title: document.title, text: "Mira este producto de TecNova", url: window.location.href };
+          function copyLink() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(data.url).then(function () { showToast("Enlace copiado"); }).catch(function () { showToast(data.url); });
+            } else {
+              showToast(data.url);
+            }
+          }
           if (navigator.share) {
-            navigator.share(data).catch(function () {});
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(data.url).then(function () { showToast("Enlace copiado"); }).catch(function () { showToast(data.url); });
+            navigator.share(data).catch(function () { copyLink(); });
           } else {
-            showToast(data.url);
+            copyLink();
           }
         });
       }
