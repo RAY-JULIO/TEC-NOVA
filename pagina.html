@@ -466,10 +466,10 @@
     <button id="menu-close" class="menu__close" type="button">Cerrar</button>
     <ol class="menu__list">
       <li class="menu__item"><span class="menu__index">01</span><a href="index.html">Portada</a></li>
-      <li class="menu__item"><span class="menu__index">02</span><a href="cuenta.html">Crear sesión</a></li>
+      <li class="menu__item"><span class="menu__index">02</span><a href="cuenta.html">Sesión</a></li>
       <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
-      <li class="menu__item"><span class="menu__index">04</span><a href="pagina.html?modo=sesion&amp;cuenta=1">Mi cuenta</a></li>
-      <li class="menu__item"><span class="menu__index">05</span><a href="proximamente.html">Próximamente</a></li>
+      <li class="menu__item"><span class="menu__index">04</span><a href="proximamente.html">Próximamente</a></li>
+      <li class="menu__item"><span class="menu__index">05</span><a href="contacto.html">Ubicación</a></li>
     </ol>
   </nav>
   <span id="mode" class="mode">modo: invitado</span>
@@ -637,6 +637,10 @@
       var m = document.getElementById("menu");
       document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
       document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+      var ses = document.querySelector('#menu a[href="cuenta.html"]');
+      if (ses && localStorage.getItem("tn-nombre")) {
+        ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");
+      }
     })();
   </script>
 </body>
