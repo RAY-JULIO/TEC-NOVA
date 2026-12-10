@@ -294,7 +294,8 @@
       transition: color 140ms ease, border-color 140ms ease;
     }
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
-    .specs-btn { margin-top: 18px; }
+    .price-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .specs-btn { padding: 8px 14px; font-size: 0.62rem; letter-spacing: 0.2em; }
     .specs {
       list-style: none;
       margin: 18px 0 0;
@@ -317,6 +318,14 @@
     }
     .specs li { font-size: 1rem; color: #8a8578; letter-spacing: 0.02em; }
     .specs li::before { content: "\2014  "; color: #d4af37; }
+    .specs li.specs__group {
+      margin-top: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #6b665c;
+    }
+    .specs li.specs__group::before { content: ""; }
   </style>
 </head>
 <body>
@@ -342,17 +351,32 @@
     <h1 class="panel__title rise rise--title">Audífonos In-ear</h1>
     <div class="panel__line"></div>
     <div class="panel__img rise rise--price" aria-hidden="true">Imagen del producto<img src="img/04.jpg" alt="" onerror="this.remove()" /></div>
-    <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
-    <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
+        <div class="price-row">
+      <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
+      <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
+    </div>
     <ul id="specs" class="specs">
-      <li class="specs__title">Audífonos In-ear — Modelo X55</li>
-      <li>Modelo: X55 (línea TWS)</li>
-      <li>Formato del audífono: in-ear</li>
-      <li>Inalámbricos por Bluetooth</li>
-      <li>Con micrófono</li>
-      <li>Luz LED color azul</li>
-      <li>Color: negro</li>
-      <li>Incluye 1 par</li>
+      <li class="specs__title">Audífonos In-ear</li>
+      <li class="specs__group">Características principales</li>
+      <li>Fabricante: TTHP</li>
+      <li>Marca: Generic</li>
+      <li>Línea: TWS</li>
+      <li>Modelo: X55</li>
+      <li>Modelo alfanumérico: X55-01</li>
+      <li>Color: Negro</li>
+      <li>Cantidad de pares: 1</li>
+      <li class="specs__group">Especificaciones</li>
+      <li>Color de la luz: Azul</li>
+      <li>Formato del audífono: In-ear</li>
+      <li>Es monoaural: No</li>
+      <li>Con luz LED: Sí</li>
+      <li class="specs__group">Conectividad</li>
+      <li>Es inalámbrico: Sí</li>
+      <li>Con Bluetooth: Sí</li>
+      <li class="specs__group">Micrófono</li>
+      <li>Con micrófono: Sí</li>
+      <li class="specs__group">Otros</li>
+      <li>Es infantil: No</li>
     </ul>
     <p class="panel__desc rise rise--desc">Audífonos inalámbricos in-ear con estuche de tapa transparente y pantalla que te muestra cuánta batería queda en cada audífono, izquierdo y derecho.</p>
     <ul class="benefits rise rise--desc">

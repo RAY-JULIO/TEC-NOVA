@@ -294,7 +294,8 @@
       transition: color 140ms ease, border-color 140ms ease;
     }
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
-    .specs-btn { margin-top: 18px; }
+    .price-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .specs-btn { padding: 8px 14px; font-size: 0.62rem; letter-spacing: 0.2em; }
     .specs {
       list-style: none;
       margin: 18px 0 0;
@@ -342,8 +343,10 @@
     <h1 class="panel__title rise rise--title">Bsoon A9 Pro</h1>
     <div class="panel__line"></div>
     <div class="panel__img rise rise--price" aria-hidden="true">Imagen del producto<img src="img/03.jpg" alt="" onerror="this.remove()" /></div>
-    <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
-    <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
+        <div class="price-row">
+      <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
+      <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
+    </div>
     <ul id="specs" class="specs">
       <li class="specs__title">Bsoon A9 Pro</li>
       <li>Pantalla digital en el estuche: hora y fecha</li>
