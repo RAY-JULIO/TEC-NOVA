@@ -535,7 +535,6 @@
       <p class="account__email" id="account-phone">Número: próximamente</p>
       <div class="account__actions">
         <button id="logout" class="btn" type="button">Cerrar sesión</button>
-        <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
       </div>
     </div>
   </section>
@@ -579,8 +578,6 @@
       accountName.textContent = user ? ((user.displayName || localStorage.getItem("tn-nombre")) || "Mi cuenta") : "Invitado";
       accountEmail.textContent = "Gmail: próximamente";
       accountPhone.textContent = "Número: próximamente";
-      logoutBtn.textContent = user ? "Cerrar sesión" : "Crear sesión";
-      logoutBtn.dataset.mode = user ? "logout" : "signup";
       if (user && params.get("cuenta") === "1") {
         sessionStorage.setItem("tn-hola", "1");
         accountPanel.hidden = false;
@@ -601,21 +598,16 @@
     });
 
     document.getElementById("account-btn").addEventListener("click", () => { accountPanel.hidden = false; });
-    document.getElementById("account-close").addEventListener("click", () => { accountPanel.hidden = true; });
 
     logoutBtn.addEventListener("click", async () => {
-      if (logoutBtn.dataset.mode === "logout") {
-        localStorage.removeItem("tn-nombre");
-        sessionStorage.removeItem("tn-hola");
-        try {
-          await signOut(auth);
-        } catch (e) {
-          console.error("Firebase:", e && e.code);
-        }
-        window.location.replace("index.html");
-      } else {
-        window.location.href = "cuenta.html";
+      localStorage.removeItem("tn-nombre");
+      sessionStorage.removeItem("tn-hola");
+      try {
+        await signOut(auth);
+      } catch (e) {
+        console.error("Firebase:", e && e.code);
       }
+      window.location.replace("index.html");
     });
   </script>
   <script>
