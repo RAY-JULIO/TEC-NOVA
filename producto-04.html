@@ -226,9 +226,13 @@
     .car-arrow[hidden] { display: none; }
     .car-arrow--l { left: 8px; }
     .car-arrow--r { right: 8px; }
+    .car-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; }
+    .car-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(245, 240, 230, 0.35); transition: background 140ms ease; }
+    .car-dots span.on { background: #d4af37; }
     @media (prefers-reduced-motion: reduce) {
       .carousel__track { transition: none; }
       .car-arrow { transition: none; }
+      .car-dots span { transition: none; }
     }
     .gallery {
       display: flex;
@@ -434,17 +438,7 @@
     <p class="panel__overline rise rise--overline">TecNova — Catálogo</p>
     <h1 class="panel__title rise rise--title">Audífonos In-ear</h1>
     <div class="panel__line"></div>
-    <div class="panel__img rise rise--price" aria-hidden="true">Imagen del producto<div class="carousel"><div class="carousel__track" id="car-track"><img src="img/04.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g1.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g2.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g3.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g4.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g5.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g6.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g7.jpg" alt="" loading="lazy" onerror="this.remove()" /></div></div><button type="button" class="car-arrow car-arrow--l" id="car-prev" aria-label="Foto anterior">&#8249;</button><button type="button" class="car-arrow car-arrow--r" id="car-next" aria-label="Foto siguiente">&#8250;</button></div>
-    <div class="gallery" id="gallery" aria-label="Fotos del producto">
-      <button type="button" class="on" data-src="img/04.jpg"><img src="img/04.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g1.jpg"><img src="img/04-g1.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g2.jpg"><img src="img/04-g2.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g3.jpg"><img src="img/04-g3.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g4.jpg"><img src="img/04-g4.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g5.jpg"><img src="img/04-g5.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g6.jpg"><img src="img/04-g6.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-      <button type="button" data-src="img/04-g7.jpg"><img src="img/04-g7.jpg" alt="" loading="lazy" onerror="this.parentElement.remove()" /></button>
-    </div>
+    <div class="panel__img rise rise--price" aria-hidden="true">Imagen del producto<div class="carousel"><div class="carousel__track" id="car-track"><img src="img/04.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g1.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g2.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g3.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g4.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g5.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g6.jpg" alt="" loading="lazy" onerror="this.remove()" /><img src="img/04-g7.jpg" alt="" loading="lazy" onerror="this.remove()" /></div><div class="car-dots" id="car-dots"></div></div><button type="button" class="car-arrow car-arrow--l" id="car-prev" aria-label="Foto anterior">&#8249;</button><button type="button" class="car-arrow car-arrow--r" id="car-next" aria-label="Foto siguiente">&#8250;</button></div>
         <div class="price-row">
       <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
       <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
@@ -560,19 +554,25 @@
       var carousel = document.querySelector(".panel__img .carousel");
       var track = document.getElementById("car-track");
       if (!carousel || !track) return;
-      var gal = document.getElementById("gallery");
+      var dotsBox = document.getElementById("car-dots");
       var prev = document.getElementById("car-prev");
       var next = document.getElementById("car-next");
       var idx = 0;
       function count() { return track.children.length; }
+      function buildDots() {
+        if (!dotsBox) return;
+        dotsBox.innerHTML = "";
+        for (var i = 0; i < count(); i++) {
+          dotsBox.appendChild(document.createElement("span"));
+        }
+      }
       function render() {
         track.style.transform = "translateX(" + (-idx * 100) + "%)";
-        Array.prototype.slice.call(track.children).forEach(function (el, i) {
-          el.classList.toggle("on", i === idx);
-        });
-        if (gal) {
-          var btns = Array.prototype.slice.call(gal.querySelectorAll("button"));
-          btns.forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+        if (dotsBox) {
+          Array.prototype.slice.call(dotsBox.children).forEach(function (d, i) {
+            d.classList.toggle("on", i === idx);
+          });
+          dotsBox.style.display = count() > 1 ? "flex" : "none";
         }
         var two = count() > 1;
         if (prev) prev.hidden = !two;
@@ -587,58 +587,81 @@
       track.addEventListener("error", function (e) {
         var t = e.target;
         if (!t || t.tagName !== "IMG") return;
-        var src = t.getAttribute("src");
         t.remove();
-        if (gal) {
-          Array.prototype.slice.call(gal.querySelectorAll("button")).forEach(function (b) {
-            var im = b.querySelector("img");
-            if (!im || im.getAttribute("src") === src) b.remove();
-          });
-        }
+        buildDots();
         if (idx >= count()) idx = Math.max(0, count() - 1);
         render();
       }, true);
       if (prev) prev.addEventListener("click", function () { go(idx - 1); });
       if (next) next.addEventListener("click", function () { go(idx + 1); });
-      if (gal) {
-        Array.prototype.slice.call(gal.querySelectorAll("button")).forEach(function (b) {
-          b.addEventListener("click", function () {
-            var btns = Array.prototype.slice.call(gal.querySelectorAll("button"));
-            var i = btns.indexOf(b);
-            if (i > -1) go(i);
-          });
-        });
-      }
-      var startX = null, dx = 0, pid = null;
-      carousel.addEventListener("pointerdown", function (e) {
+      var startX = null, startY = null, dx = 0, dragging = false, axis = null;
+      function down(x, y) {
         if (count() < 2) return;
-        startX = e.clientX;
+        startX = x;
+        startY = y;
         dx = 0;
-        pid = e.pointerId;
+        dragging = true;
+        axis = null;
         track.style.transition = "none";
-      });
-      carousel.addEventListener("pointermove", function (e) {
-        if (startX === null || e.pointerId !== pid) return;
-        dx = e.clientX - startX;
-        var w = carousel.clientWidth || 1;
-        track.style.transform = "translateX(calc(" + (-idx * 100) + "% + " + (dx / w * 100) + "%))";
-      });
-      function endDrag(e) {
-        if (startX === null || (e && e.pointerId !== undefined && e.pointerId !== pid)) return;
+      }
+      function move(x, y) {
+        if (!dragging || startX === null) return false;
+        dx = x - startX;
+        var dy = y - startY;
+        if (axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (axis === "y") {
+            dragging = false;
+            track.style.transition = "";
+            return false;
+          }
+        }
+        if (axis === "x") {
+          var w = carousel.clientWidth || 1;
+          track.style.transform = "translateX(calc(" + (-idx * 100) + "% + " + (dx / w * 100) + "%))";
+          return true;
+        }
+        return false;
+      }
+      function endDrag() {
+        if (!dragging && axis !== "x") {
+          startX = null;
+          return;
+        }
         track.style.transition = "";
         var w = carousel.clientWidth || 1;
-        if (Math.abs(dx) > Math.min(60, w * 0.18)) {
+        if (axis === "x" && Math.abs(dx) > Math.min(50, w * 0.15)) {
           go(idx + (dx < 0 ? 1 : -1));
         } else {
           render();
         }
+        dragging = false;
+        axis = null;
         startX = null;
         dx = 0;
-        pid = null;
       }
-      carousel.addEventListener("pointerup", endDrag);
-      carousel.addEventListener("pointercancel", endDrag);
-      carousel.addEventListener("pointerleave", endDrag);
+      carousel.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        down(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      carousel.addEventListener("touchmove", function (e) {
+        if (!dragging || e.touches.length !== 1) return;
+        if (move(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault();
+      }, { passive: false });
+      carousel.addEventListener("touchend", endDrag);
+      carousel.addEventListener("touchcancel", endDrag);
+      carousel.addEventListener("mousedown", function (e) {
+        down(e.clientX, e.clientY);
+        function mm(ev) { move(ev.clientX, ev.clientY); }
+        function mu() {
+          window.removeEventListener("mousemove", mm);
+          window.removeEventListener("mouseup", mu);
+          endDrag();
+        }
+        window.addEventListener("mousemove", mm);
+        window.addEventListener("mouseup", mu);
+      });
+      buildDots();
       render();
     })();
   </script>
