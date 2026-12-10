@@ -552,7 +552,8 @@
     const auth = getAuth(app);
     const params = new URLSearchParams(window.location.search);
     const modeEl = document.getElementById("mode");
-    modeEl.textContent = "Hola, invitado";
+    const modoSesion = params.get("modo") === "sesion";
+    modeEl.textContent = modoSesion ? "modo: sesión" : "modo: invitado";
 
     function primerNombre(user) {
       const n = (user && (user.displayName || localStorage.getItem("tn-nombre"))) || "";
@@ -570,7 +571,11 @@
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const nombreHola = primerNombre(user);
-      modeEl.textContent = user ? (nombreHola ? "Hola, " + nombreHola : "Hola") : "Hola, invitado";
+      if (user) {
+        modeEl.textContent = nombreHola ? "Hola, " + nombreHola : "modo: sesión";
+      } else if (!modoSesion) {
+        modeEl.textContent = "modo: invitado";
+      }
       accountName.textContent = user ? ((user.displayName || localStorage.getItem("tn-nombre")) || "Mi cuenta") : "Invitado";
       accountEmail.textContent = "Gmail: próximamente";
       accountPhone.textContent = "Número: próximamente";
@@ -600,7 +605,13 @@
 
     logoutBtn.addEventListener("click", async () => {
       if (logoutBtn.dataset.mode === "logout") {
-        await signOut(auth);
+        localStorage.removeItem("tn-nombre");
+        sessionStorage.removeItem("tn-hola");
+        try {
+          await signOut(auth);
+        } catch (e) {
+          console.error("Firebase:", e && e.code);
+        }
         window.location.replace("index.html");
       } else {
         window.location.href = "cuenta.html";
