@@ -77,8 +77,13 @@
       text-transform: uppercase;
       color: #d4af37;
       text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 2px;
       z-index: 2;
     }
+    .brand:hover { letter-spacing: 0.46em; }
     .mode {
       position: fixed;
       top: 44px;
@@ -408,6 +413,39 @@
     .btn:hover { background: rgba(212, 175, 55, 0.08); }
     .btn--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
     .btn--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
+    .menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      opacity: 0;
+      animation: fade 400ms ease forwards;
+    }
+    .menu[hidden] { display: none; }
+    .menu__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+    .menu__item { display: flex; align-items: baseline; gap: 18px; justify-content: center; }
+    .menu__index { font-size: 0.7rem; letter-spacing: 0.2em; color: #6b665c; }
+    .menu__item a { font-size: clamp(1.5rem, 4.5vw, 2.3rem); font-weight: 500; color: #f5f0e6; text-decoration: none; letter-spacing: 0.08em; transition: color 140ms ease; }
+    .menu__item a:hover { color: #d4af37; }
+    .menu__close {
+      position: fixed;
+      top: 44px;
+      right: 56px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+      background: transparent;
+      border: 1px solid rgba(138, 133, 120, 0.35);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
   </style>
 </head>
 <body>
@@ -417,7 +455,17 @@
   <div class="corner corner--tr"></div>
   <div class="corner corner--bl"></div>
   <div class="corner corner--br"></div>
-  <a class="brand" href="index.html">TecNova</a>
+  <button id="brand" class="brand" type="button">TecNova</button>
+  <nav id="menu" class="menu" hidden aria-label="Menú">
+    <button id="menu-close" class="menu__close" type="button">Cerrar</button>
+    <ol class="menu__list">
+      <li class="menu__item"><span class="menu__index">01</span><a href="index.html">Portada</a></li>
+      <li class="menu__item"><span class="menu__index">02</span><a href="cuenta.html">Crear sesión</a></li>
+      <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
+      <li class="menu__item"><span class="menu__index">04</span><a href="pagina.html?modo=sesion&amp;cuenta=1">Mi cuenta</a></li>
+      <li class="menu__item"><span class="menu__index">05</span><a href="proximamente.html">Próximamente</a></li>
+    </ol>
+  </nav>
   <span id="mode" class="mode">modo: invitado</span>
 
   <main class="catalog">
@@ -477,7 +525,8 @@
     <div class="account__card">
       <h2 class="account__title">Mi cuenta</h2>
       <p class="account__name" id="account-name">—</p>
-      <p class="account__email" id="account-email">—</p>
+      <p class="account__email" id="account-email">Gmail: próximamente</p>
+      <p class="account__email" id="account-phone">Número: próximamente</p>
       <div class="account__actions">
         <button id="logout" class="btn" type="button">Cerrar sesión</button>
         <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
@@ -496,30 +545,39 @@
 
     const auth = getAuth(app);
     const params = new URLSearchParams(window.location.search);
-    const modo = params.get("modo") === "sesion" ? "modo: sesión" : "modo: invitado";
-    document.getElementById("mode").textContent = modo;
+    const modeEl = document.getElementById("mode");
+    modeEl.textContent = "Hola, invitado";
+
+    function primerNombre(user) {
+      const n = (user && (user.displayName || localStorage.getItem("tn-nombre"))) || "";
+      return n.split(" ")[0];
+    }
 
     const accountPanel = document.getElementById("account");
     const accountName = document.getElementById("account-name");
     const accountEmail = document.getElementById("account-email");
+    const accountPhone = document.getElementById("account-phone");
     const logoutBtn = document.getElementById("logout");
 
     let currentUser = null;
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
-      accountName.textContent = user ? (user.displayName || "Mi cuenta") : "Invitado";
-      accountEmail.textContent = user ? (user.email || "") : "Sin sesión guardada";
+      const nombreHola = primerNombre(user);
+      modeEl.textContent = user ? (nombreHola ? "Hola, " + nombreHola : "Hola") : "Hola, invitado";
+      accountName.textContent = user ? ((user.displayName || localStorage.getItem("tn-nombre")) || "Mi cuenta") : "Invitado";
+      accountEmail.textContent = "Gmail: próximamente";
+      accountPhone.textContent = "Número: próximamente";
       logoutBtn.textContent = user ? "Cerrar sesión" : "Crear sesión";
       logoutBtn.dataset.mode = user ? "logout" : "signup";
       if (user && params.get("cuenta") === "1") {
         sessionStorage.setItem("tn-hola", "1");
         accountPanel.hidden = false;
-      } else if (user && modo === "modo: sesión" && !sessionStorage.getItem("tn-hola")) {
+      } else if (user && params.get("modo") === "sesion" && !sessionStorage.getItem("tn-hola")) {
         sessionStorage.setItem("tn-hola", "1");
         const h = new Date().getHours();
         const saludo = h < 12 ? "Buenos días" : (h < 19 ? "Buenas tardes" : "Buenas noches");
-        const nombre = user.displayName ? user.displayName.split(" ")[0] : "";
+        const nombre = nombreHola;
         document.getElementById("hello-name").textContent = "Hola" + (nombre ? ", " + nombre : "");
         document.getElementById("hello-ask").textContent = saludo + " — ¿hoy qué vamos a encargar?";
         const hello = document.getElementById("hello");
@@ -542,6 +600,13 @@
         window.location.href = "cuenta.html";
       }
     });
+  </script>
+  <script>
+    (function () {
+      var m = document.getElementById("menu");
+      document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
+      document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+    })();
   </script>
 </body>
 </html>

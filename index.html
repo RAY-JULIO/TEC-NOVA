@@ -331,17 +331,8 @@
   <div class="corner corner--tr"></div>
   <div class="corner corner--bl"></div>
   <div class="corner corner--br"></div>
-  <button id="brand" class="brand" type="button">TecNova</button>
-  <nav id="menu" class="menu" hidden aria-label="Menú">
-    <button id="menu-close" class="menu__close" type="button">Cerrar</button>
-    <ol class="menu__list">
-      <li class="menu__item"><span class="menu__index">01</span><a href="index.html">Portada</a></li>
-      <li class="menu__item"><span class="menu__index">02</span><a href="cuenta.html">Crear sesión</a></li>
-      <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
-      <li class="menu__item"><span class="menu__index">04</span><a href="pagina.html?modo=sesion&amp;cuenta=1">Mi cuenta</a></li>
-      <li class="menu__item"><span class="menu__index">05</span><a href="proximamente.html">Próximamente</a></li>
-    </ol>
-  </nav>
+  <span class="brand" aria-hidden="true">TecNova</span>
+
   <span class="side rise rise--side">TecNova — Acceso</span>
   <main class="cover">
     <h1 class="cover__name rise rise--name">TECNOVA</h1>
@@ -357,9 +348,6 @@
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { app } from "./js/firebase-config.js";
 
-    const menu = document.getElementById("menu");
-    document.getElementById("brand").addEventListener("click", () => { menu.hidden = false; });
-    document.getElementById("menu-close").addEventListener("click", () => { menu.hidden = true; });
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
