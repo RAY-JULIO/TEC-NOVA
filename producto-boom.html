@@ -294,6 +294,29 @@
       transition: color 140ms ease, border-color 140ms ease;
     }
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
+    .specs-btn { margin-top: 18px; }
+    .specs {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 20px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(212, 175, 55, 0.03);
+    }
+    .specs.open { display: flex; }
+    .specs__title {
+      margin: 0 0 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #d4af37;
+    }
+    .specs li { font-size: 1rem; color: #8a8578; letter-spacing: 0.02em; }
+    .specs li::before { content: "\2014  "; color: #d4af37; }
   </style>
 </head>
 <body>
@@ -320,6 +343,14 @@
     <div class="panel__line"></div>
     <div class="panel__img rise rise--price" aria-hidden="true">Imagen del producto<img src="img/boom.jpg" alt="" onerror="this.remove()" /></div>
     <p class="panel__price rise rise--price" style="margin-top: 22px;">$300</p>
+    <button id="specs-btn" class="btn btn--quiet specs-btn" type="button">Características</button>
+    <ul id="specs" class="specs">
+      <li class="specs__title">SmartBuds 2.0</li>
+      <li>Kit 2 en 1: reloj inteligente + audífonos</li>
+      <li>Reloj con pantalla a color</li>
+      <li>Correa transparente</li>
+      <li>Audífonos inalámbricos incluidos</li>
+    </ul>
     <p class="panel__desc rise rise--desc">Audífonos inalámbricos SmartBuds 2.0 con reloj inteligente de pantalla a color y correa transparente: dos productos en un solo kit, listos para tu día.</p>
     <ul class="benefits rise rise--desc">
       <li>Trato directo con TecNova, sin intermediarios</li>
@@ -340,6 +371,16 @@
       var m = document.getElementById("menu");
       document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
       document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+    })();
+  </script>
+  <script>
+    (function () {
+      var b = document.getElementById("specs-btn");
+      var s = document.getElementById("specs");
+      b.addEventListener("click", function () {
+        var open = s.classList.toggle("open");
+        b.textContent = open ? "Ocultar características" : "Características";
+      });
     })();
   </script>
 </body>
