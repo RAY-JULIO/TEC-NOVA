@@ -489,6 +489,24 @@
     .faq__item.open .faq__sign { transform: rotate(45deg); }
     .faq__a { display: none; padding: 0 0 18px; color: #8a8578; line-height: 1.7; font-size: 0.98rem; }
     .faq__item.open .faq__a { display: block; }
+    .to-top {
+      margin-top: 30px;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(138, 133, 120, 0.4);
+      padding: 0 2px 4px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .to-top:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
+    @media (prefers-reduced-motion: reduce) {
+      .to-top { transition: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .fav-btn, .faq__sign { transition: none; }
     }
@@ -613,6 +631,7 @@
         <div class="faq__a"><p>Atendemos de lunes a sábado, de 9am a 10pm.</p></div>
       </div>
     </div>
+    <button id="to-top" class="to-top" type="button">↑ Subir</button>
   </main>
 
   <button id="account-btn" class="corner-btn corner-btn--left" type="button">Mi cuenta</button>
@@ -748,6 +767,13 @@
           q.parentElement.classList.toggle("open");
         });
       });
+      var tt = document.getElementById("to-top");
+      if (tt) {
+        tt.addEventListener("click", function () {
+          var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+        });
+      }
     })();
   </script>
 </body>
