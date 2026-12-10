@@ -222,6 +222,7 @@
     .menu__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: center; }
     .menu__item { display: flex; align-items: baseline; gap: 18px; justify-content: center; }
     .menu__index { font-size: 0.7rem; letter-spacing: 0.2em; color: #6b665c; }
+    .menu__fav { color: #d4af37; font-size: 0.85rem; }
     .menu__item a { font-size: clamp(1.5rem, 4.5vw, 2.3rem); font-weight: 500; color: #f5f0e6; text-decoration: none; letter-spacing: 0.08em; transition: color 140ms ease; }
     .menu__item a:hover { color: #d4af37; }
     .menu__close {
@@ -258,7 +259,7 @@
       <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
       <li class="menu__item"><span class="menu__index">04</span><a href="proximamente.html">Próximamente</a></li>
       <li class="menu__item"><span class="menu__index">05</span><a href="contacto.html">Ubicación</a></li>
-      <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a></li>
+      <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a><span class="menu__fav" id="fav-count"></span></li>
     </ol>
   </nav>
   <main class="panel">
@@ -282,6 +283,12 @@
       var ses = document.querySelector('#menu a[href="cuenta.html"]');
       if (ses && localStorage.getItem("tn-nombre")) {
         ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");
+      }
+      var fc = document.getElementById("fav-count");
+      if (fc) {
+        var fv = [];
+        try { fv = JSON.parse(localStorage.getItem("tn-favs") || "[]"); } catch (e) {}
+        if (fv.length) fc.textContent = "(" + fv.length + ")";
       }
     })();
   </script>

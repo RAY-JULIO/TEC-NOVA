@@ -434,6 +434,7 @@
     .menu__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: center; }
     .menu__item { display: flex; align-items: baseline; gap: 18px; justify-content: center; }
     .menu__index { font-size: 0.7rem; letter-spacing: 0.2em; color: #6b665c; }
+    .menu__fav { color: #d4af37; font-size: 0.85rem; }
     .menu__item a { font-size: clamp(1.5rem, 4.5vw, 2.3rem); font-weight: 500; color: #f5f0e6; text-decoration: none; letter-spacing: 0.08em; transition: color 140ms ease; }
     .menu__item a:hover { color: #d4af37; }
     .menu__close {
@@ -509,7 +510,7 @@
       <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
       <li class="menu__item"><span class="menu__index">04</span><a href="proximamente.html">Próximamente</a></li>
       <li class="menu__item"><span class="menu__index">05</span><a href="contacto.html">Ubicación</a></li>
-      <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a></li>
+      <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a><span class="menu__fav" id="fav-count"></span></li>
     </ol>
   </nav>
   <span id="mode" class="mode">modo: invitado</span>
@@ -607,6 +608,10 @@
         <button class="faq__q" type="button">¿Cuánto cuestan?<span class="faq__sign">+</span></button>
         <div class="faq__a"><p>Cada audífono del catálogo cuesta $300.</p></div>
       </div>
+      <div class="faq__item">
+        <button class="faq__q" type="button">¿En qué horario atienden?<span class="faq__sign">+</span></button>
+        <div class="faq__a"><p>Atendemos de lunes a sábado, de 9am a 10pm.</p></div>
+      </div>
     </div>
   </main>
 
@@ -619,6 +624,7 @@
       <p class="account__name" id="account-name">—</p>
       <p class="account__email" id="account-email">Gmail: próximamente</p>
       <div class="account__actions">
+        <a class="btn btn--quiet" href="favoritos.html">Ver mis favoritos</a>
         <button id="logout" class="btn" type="button">Cerrar sesión</button>
         <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
       </div>
@@ -705,6 +711,12 @@
       if (ses && localStorage.getItem("tn-nombre")) {
         ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");
       }
+      var fc = document.getElementById("fav-count");
+      if (fc) {
+        var fv = [];
+        try { fv = JSON.parse(localStorage.getItem("tn-favs") || "[]"); } catch (e) {}
+        if (fv.length) fc.textContent = "(" + fv.length + ")";
+      }
     })();
   </script>
   <script>
@@ -727,6 +739,8 @@
           b.classList.toggle("on", now);
           b.textContent = now ? "\u2665" : "\u2661";
           b.setAttribute("aria-pressed", now ? "true" : "false");
+          var fc = document.getElementById("fav-count");
+          if (fc) { fc.textContent = favs.length ? "(" + favs.length + ")" : ""; }
         });
       });
       document.querySelectorAll(".faq__q").forEach(function (q) {
