@@ -412,6 +412,17 @@
       color: #f5f0e6;
     }
     .specs li.specs__group::before { content: ""; }
+
+    @media (min-width: 900px) {
+      .panel { width: min(660px, 100%); }
+      .panel__img { max-width: 480px; height: 380px; }
+    }
+    @media (max-width: 360px) {
+      .panel__img { height: 250px; }
+      .btn { padding: 13px 18px; }
+      .actions-duo { flex-wrap: wrap; }
+      .car-arrow { width: 26px; height: 26px; }
+    }
   </style>
 </head>
 <body>
