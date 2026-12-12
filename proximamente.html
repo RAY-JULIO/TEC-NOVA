@@ -332,8 +332,15 @@
   <script>
     (function () {
       var m = document.getElementById("menu");
-      document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
-      document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+      var modeBadge = document.getElementById("mode");
+      document.getElementById("brand").addEventListener("click", function () {
+        m.hidden = false;
+        if (modeBadge) modeBadge.hidden = true;
+      });
+      document.getElementById("menu-close").addEventListener("click", function () {
+        m.hidden = true;
+        if (modeBadge) modeBadge.hidden = false;
+      });
       var ses = document.querySelector('#menu a[href="cuenta.html"]');
       if (ses && localStorage.getItem("tn-nombre")) {
         ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");

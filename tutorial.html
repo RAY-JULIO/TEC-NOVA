@@ -275,12 +275,10 @@
     <div class="panel__line"></div>
     <p class="panel__desc rise rise--desc">En un minuto aprendes a manejar todo:</p>
     <ol class="steps rise rise--desc">
-      <li><span class="steps__num">01</span><span><b>Entra</b> — en la portada elige Sesión (solo con tu nombre) o Invitado.</span></li>
-      <li><span class="steps__num">02</span><span><b>Explora el catálogo</b> — 4 productos, todos a $300.</span></li>
-      <li><span class="steps__num">03</span><span><b>Guarda favoritos</b> — toca el corazón y encúentralos en Favoritos (06) del menú.</span></li>
-      <li><span class="steps__num">04</span><span><b>Abre un producto</b> — desliza las fotos con el dedo y toca Características.</span></li>
-      <li><span class="steps__num">05</span><span><b>Pide</b> — botón Pedir por WhatsApp: confirmamos disponibilidad al momento. También puedes Llamar o Compartir.</span></li>
-      <li><span class="steps__num">06</span><span><b>Menú</b> — toca TecNova (arriba a la izquierda) para ir a cualquier página.</span></li>
+      <li><span class="steps__num">01</span><span>Puedes iniciar <b>sesión</b> con puro nombre o como invitado.</span></li>
+      <li><span class="steps__num">02</span><span><b>Catálogo</b>: puedes elegir cualquier producto — le picas a la imagen y te lleva al producto.</span></li>
+      <li><span class="steps__num">03</span><span>Si quieres pedir un producto o ver las características: al lado de los $300 dice <b>Características</b>, pícale para verlas.</span></li>
+      <li><span class="steps__num">04</span><span>En la esquina dice <b>TecNova</b> en dorado: pícale y te lleva a cualquier página.</span></li>
     </ol>
     <div class="video-soon rise rise--actions">Video tutorial — muy pronto aquí</div>
     <div class="panel__actions rise rise--actions">
@@ -295,8 +293,15 @@
   <script>
     (function () {
       var m = document.getElementById("menu");
-      document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
-      document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+      var modeBadge = document.getElementById("mode");
+      document.getElementById("brand").addEventListener("click", function () {
+        m.hidden = false;
+        if (modeBadge) modeBadge.hidden = true;
+      });
+      document.getElementById("menu-close").addEventListener("click", function () {
+        m.hidden = true;
+        if (modeBadge) modeBadge.hidden = false;
+      });
       var ses = document.querySelector('#menu a[href="cuenta.html"]');
       if (ses && localStorage.getItem("tn-nombre")) {
         ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");
