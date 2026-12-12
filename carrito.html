@@ -128,7 +128,7 @@
     }
     .cart-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 14px;
       padding: 16px 2px;
       border-top: 1px solid rgba(212, 175, 55, 0.16);
@@ -143,6 +143,7 @@
       transition: color 140ms ease;
     }
     .cart-name:hover { color: #d4af37; }
+    .cart-qty { font-size: 0.85rem; color: #d4af37; letter-spacing: 0.1em; }
     .cart-price { font-size: 1rem; color: #d4af37; letter-spacing: 0.06em; }
     .cart-remove {
       background: none;
@@ -174,6 +175,55 @@
       color: #8a8578;
     }
     .cart-total__price { font-size: 1.5rem; color: #d4af37; font-weight: 500; letter-spacing: 0.06em; }
+    .cart-entrega { margin: 18px 0 0; width: 100%; text-align: left; }
+    .cart-entrega__label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+    }
+    .cart-entrega__btn {
+      margin-top: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f5f0e6;
+      font-family: inherit;
+      font-size: 1.05rem;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+    .cart-entrega__btn:hover { border-color: #d4af37; }
+    .cart-entrega__chev { flex: none; transition: transform 140ms ease; }
+    .cart-entrega.open .cart-entrega__chev { transform: rotate(180deg); }
+    .cart-entrega__menu {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-top: 0;
+    }
+    .cart-entrega__menu[hidden] { display: none; }
+    .cart-entrega__menu button {
+      background: transparent;
+      border: 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      color: #8a8578;
+      font-family: inherit;
+      font-size: 0.98rem;
+      text-align: left;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: color 140ms ease;
+    }
+    .cart-entrega__menu button:first-child { border-top: 0; }
+    .cart-entrega__menu button:hover { color: #d4af37; }
+    .cart-entrega__menu button.on { color: #d4af37; }
     .cart-actions {
       display: flex;
       flex-direction: column;
@@ -238,7 +288,7 @@
     @media (prefers-reduced-motion: reduce) {
       .rise, .fade { animation: none; opacity: 1; transform: none; }
       .panel__line { animation: none; transform: none; }
-      .back, .btn { transition: none; }
+      .back, .btn, .cart-entrega__btn, .cart-entrega__chev { transition: none; }
     }
     @media (max-width: 480px) {
       .frame { inset: 14px; }
@@ -323,10 +373,21 @@
     <div class="panel__line"></div>
     <p class="panel__text rise rise--text">Los productos que agregaste para pedir.</p>
     <ul class="cart-list rise rise--text" id="cart-list"></ul>
-    <p class="panel__text rise rise--text" id="cart-empty" hidden>Tu carrito está vacío. Agrega productos desde el catálogo con el botón "Agregar carrito".</p>
+    <p class="panel__text rise rise--text" id="cart-empty" hidden>Tu carrito está vacío. Agrega productos desde el catálogo con el botón "Agregar carrito". Cada pique suma una pieza.</p>
     <div class="cart-total rise rise--text" id="cart-total" hidden>
       <span class="cart-total__label">Total</span>
       <span class="cart-total__price" id="cart-total-price"></span>
+    </div>
+    <div class="cart-entrega rise rise--text" id="cart-entrega" hidden>
+      <span class="cart-entrega__label">Entrega</span>
+      <button id="entrega-btn" class="cart-entrega__btn" type="button" aria-expanded="false" aria-controls="entrega-menu">
+        <span id="entrega-actual">Entrega personal</span>
+        <svg class="cart-entrega__chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>
+      </button>
+      <div id="entrega-menu" class="cart-entrega__menu" hidden>
+        <button type="button" data-val="personal">Entrega personal — pagas en efectivo al recibirlo</button>
+        <button type="button" data-val="domicilio">A domicilio</button>
+      </div>
     </div>
     <div class="cart-actions rise rise--text" id="cart-actions" hidden>
       <a id="wa-order" class="btn" target="_blank" rel="noopener" href="#">Pedir por WhatsApp</a>
@@ -362,9 +423,18 @@
       }
       var cc = document.getElementById("car-count");
       if (cc) {
-        var cr = [];
-        try { cr = JSON.parse(localStorage.getItem("tn-carro") || "[]"); } catch (e) {}
-        if (cr.length) cc.textContent = "(" + cr.length + ")";
+        var cr = {};
+        try {
+          var cj = JSON.parse(localStorage.getItem("tn-carro") || "{}");
+          if (Array.isArray(cj)) {
+            cj.forEach(function (x) { cr[x] = 1; });
+          } else if (cj && typeof cj === "object") {
+            cr = cj;
+          }
+        } catch (e) {}
+        var tot = 0;
+        Object.keys(cr).forEach(function (k) { tot += cr[k] || 0; });
+        if (tot) cc.textContent = "(" + tot + ")";
       }
     })();
   </script>
@@ -381,64 +451,141 @@
       var empty = document.getElementById("cart-empty");
       var totalBox = document.getElementById("cart-total");
       var totalPrice = document.getElementById("cart-total-price");
+      var entregaBox = document.getElementById("cart-entrega");
+      var entregaMenu = document.getElementById("entrega-menu");
+      var entregaBtn = document.getElementById("entrega-btn");
       var actions = document.getElementById("cart-actions");
       var wa = document.getElementById("wa-order");
+      var abierto = false;
       function read() {
-        try { return JSON.parse(localStorage.getItem("tn-carro") || "[]"); } catch (e) { return []; }
+        var cr = {};
+        try {
+          var cj = JSON.parse(localStorage.getItem("tn-carro") || "{}");
+          if (Array.isArray(cj)) {
+            cj.forEach(function (x) { cr[x] = 1; });
+          } else if (cj && typeof cj === "object") {
+            cr = cj;
+          }
+        } catch (e) { cr = {}; }
+        return cr;
       }
       function save(v) {
         try { localStorage.setItem("tn-carro", JSON.stringify(v)); } catch (e) {}
       }
+      function nombreCliente() {
+        try { return localStorage.getItem("tn-nombre") || ""; } catch (e) { return ""; }
+      }
+      var entrega = "personal";
+      try { entrega = localStorage.getItem("tn-entrega") || "personal"; } catch (e) {}
+      function entregaTexto() {
+        return entrega === "domicilio" ? "A domicilio" : "Entrega personal";
+      }
+      function aplicarEntrega() {
+        document.getElementById("entrega-actual").textContent = entregaTexto();
+        entregaBtn.setAttribute("aria-expanded", abierto ? "true" : "false");
+        entregaBox.classList.toggle("open", abierto);
+        entregaMenu.hidden = !abierto;
+        entregaMenu.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-val") === entrega);
+        });
+      }
+      entregaBtn.addEventListener("click", function () {
+        abierto = !abierto;
+        aplicarEntrega();
+      });
+      entregaMenu.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          entrega = b.getAttribute("data-val");
+          try { localStorage.setItem("tn-entrega", entrega); } catch (e) {}
+          abierto = false;
+          aplicarEntrega();
+          armarMensaje();
+        });
+      });
+      function armarMensaje() {
+        var cr = read();
+        var ids = Object.keys(cr).filter(function (id) { return DATA[id] && cr[id] > 0; });
+        var piezas = 0;
+        var partes = [];
+        ids.forEach(function (id) {
+          var n = cr[id];
+          piezas += n;
+          partes.push({ name: DATA[id].name, n: n });
+        });
+        var sum = piezas * PRECIO;
+        if (!partes.length) {
+          wa.removeAttribute("href");
+          return;
+        }
+        var nombres = partes.map(function (p) {
+          return p.name + (p.n > 1 ? " (" + p.n + ")" : "");
+        });
+        var listaStr;
+        if (nombres.length === 1) {
+          listaStr = nombres[0];
+        } else {
+          var ult = nombres.pop();
+          listaStr = nombres.join(", ") + " y " + ult;
+        }
+        var saludo = "Hola TecNova.";
+        var nombre = nombreCliente();
+        if (nombre) saludo = "Hola TecNova, soy " + nombre + ".";
+        var msg = saludo + " Pedí: " + listaStr + ". Total: $" + sum + ". Entrega: " + (entrega === "domicilio" ? "a domicilio" : "entrega personal") + ". ¿Sigue disponible?";
+        wa.href = "https://wa.me/526131413525?text=" + encodeURIComponent(msg);
+      }
       function render() {
-        var items = read().filter(function (id) { return DATA[id]; });
+        var cr = read();
+        var ids = Object.keys(cr).filter(function (id) { return DATA[id] && cr[id] > 0; });
         list.textContent = "";
-        empty.hidden = items.length > 0;
-        totalBox.hidden = items.length === 0;
-        actions.hidden = items.length === 0;
-        var names = [];
-        items.forEach(function (id) {
+        var hay = ids.length > 0;
+        empty.hidden = hay;
+        totalBox.hidden = !hay;
+        entregaBox.hidden = !hay;
+        actions.hidden = !hay;
+        var piezas = 0;
+        ids.forEach(function (id) {
           var d = DATA[id];
-          names.push(d.name);
+          var n = cr[id];
+          piezas += n;
           var li = document.createElement("li");
           li.className = "cart-row";
           var a = document.createElement("a");
           a.className = "cart-name";
           a.href = d.href;
           a.textContent = d.name;
+          var q = document.createElement("span");
+          q.className = "cart-qty";
+          q.textContent = n > 1 ? "(" + n + ")" : "";
           var p = document.createElement("span");
           p.className = "cart-price";
-          p.textContent = "$" + PRECIO;
+          p.textContent = "$" + (PRECIO * n);
           var b = document.createElement("button");
           b.className = "cart-remove";
           b.type = "button";
           b.textContent = "Quitar";
           b.addEventListener("click", function () {
             var c = read();
-            var i = c.indexOf(id);
-            if (i !== -1) c.splice(i, 1);
+            c[id] = (c[id] || 0) - 1;
+            if (c[id] <= 0) delete c[id];
             save(c);
             render();
           });
           li.appendChild(a);
+          li.appendChild(q);
           li.appendChild(p);
           li.appendChild(b);
           list.appendChild(li);
         });
-        var sum = items.length * PRECIO;
-        totalPrice.textContent = "$" + sum;
-        if (items.length === 1) {
-          wa.href = "https://wa.me/526131413525?text=" + encodeURIComponent("Hola TecNova. Me interesa el producto " + names[0] + " ($" + sum + "). ¿Sigue disponible?");
-        } else if (items.length > 1) {
-          var ult = names.pop();
-          wa.href = "https://wa.me/526131413525?text=" + encodeURIComponent("Hola TecNova. Me interesan los productos: " + names.join(", ") + " y " + ult + " (total $" + sum + "). ¿Sigue disponible?");
-        }
+        totalPrice.textContent = "$" + (piezas * PRECIO);
         var cc = document.getElementById("car-count");
-        if (cc) cc.textContent = items.length ? "(" + items.length + ")" : "";
+        if (cc) cc.textContent = piezas ? "(" + piezas + ")" : "";
+        armarMensaje();
       }
       document.getElementById("cart-clear").addEventListener("click", function () {
-        save([]);
+        save({});
         render();
       });
+      aplicarEntrega();
       render();
     })();
   </script>

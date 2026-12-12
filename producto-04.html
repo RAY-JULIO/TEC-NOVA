@@ -534,9 +534,18 @@
       }
       var cc = document.getElementById("car-count");
       if (cc) {
-        var cr = [];
-        try { cr = JSON.parse(localStorage.getItem("tn-carro") || "[]"); } catch (e) {}
-        if (cr.length) cc.textContent = "(" + cr.length + ")";
+        var cr = {};
+        try {
+          var cj = JSON.parse(localStorage.getItem("tn-carro") || "{}");
+          if (Array.isArray(cj)) {
+            cj.forEach(function (x) { cr[x] = 1; });
+          } else if (cj && typeof cj === "object") {
+            cr = cj;
+          }
+        } catch (e) {}
+        var tot = 0;
+        Object.keys(cr).forEach(function (k) { tot += cr[k] || 0; });
+        if (tot) cc.textContent = "(" + tot + ")";
       }
     })();
   </script>
@@ -564,14 +573,22 @@
       if (wa) {
         wa.addEventListener("click", function () {
           var id = wa.getAttribute("data-id");
-          var carro = [];
-          try { carro = JSON.parse(localStorage.getItem("tn-carro") || "[]"); } catch (e) { carro = []; }
-          if (carro.indexOf(id) === -1) carro.push(id);
+          var carro = {};
+          try {
+            var cr = JSON.parse(localStorage.getItem("tn-carro") || "{}");
+            if (Array.isArray(cr)) {
+              cr.forEach(function (x) { carro[x] = 1; });
+            } else if (cr && typeof cr === "object") {
+              carro = cr;
+            }
+          } catch (e) { carro = {}; }
+          carro[id] = (carro[id] || 0) + 1;
           try { localStorage.setItem("tn-carro", JSON.stringify(carro)); } catch (e) {}
           wa.classList.add("flash");
           setTimeout(function () { wa.classList.remove("flash"); }, 420);
           var sp = wa.querySelector("span");
-          sp.textContent = "Agregado ✓";
+          var n = carro[id];
+          sp.textContent = n > 1 ? "En carrito (" + n + ")" : "Agregado ✓";
           setTimeout(function () { sp.textContent = "Agregar carrito"; }, 1400);
         });
       }
