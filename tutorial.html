@@ -161,10 +161,10 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       text-align: left;
     }
-    .steps li { display: flex; gap: 14px; font-size: 1.05rem; color: #8a8578; line-height: 1.6; }
+    .steps li { display: flex; gap: 14px; font-size: 1.05rem; color: #8a8578; line-height: 1.6; border-top: 1px solid rgba(212, 175, 55, 0.22); padding-top: 14px; }
     .steps__num { color: #d4af37; font-size: 0.78rem; letter-spacing: 0.2em; min-width: 26px; padding-top: 5px; }
     .steps b { color: #f5f0e6; font-weight: 500; }
     .panel__actions {
@@ -235,15 +235,16 @@
     }
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
     @media (min-width: 900px) {
-      .panel { width: min(780px, 100%); padding: 48px 56px 72px; }
+      .panel { width: min(780px, 100%); padding: 48px 56px 120px; }
+      .panel__actions { margin-bottom: 10px; }
       .panel__overline { font-size: 0.8rem; }
       .panel__title { font-size: clamp(2.1rem, 3.4vw, 3rem); }
       .panel__line { margin: 28px 0 32px; }
       .panel__desc { font-size: 1.28rem; }
-      .steps { gap: 20px; margin-top: 36px; }
-      .steps li { font-size: 1.2rem; gap: 18px; line-height: 1.65; }
+      .steps { gap: 16px; margin-top: 36px; }
+      .steps li { font-size: 1.2rem; gap: 18px; line-height: 1.65; padding-top: 18px; }
       .steps__num { font-size: 0.85rem; min-width: 30px; padding-top: 6px; }
-      .panel__actions { margin-top: 44px; gap: 16px; }
+      .panel__actions { margin-top: 44px; gap: 16px; margin-bottom: 0; }
       .btn { font-size: 0.95rem; padding: 16px 30px; }
     }
   </style>
@@ -275,7 +276,7 @@
     <div class="panel__line"></div>
     <p class="panel__desc rise rise--desc">En 5 pasos ya sabes comprar:</p>
     <ol class="steps rise rise--desc">
-      <li><span class="steps__num">01</span><span><b>Entra</b> con tu nombre o como invitado.</span></li>
+      <li><span class="steps__num">01</span><span><b>Entra</b> con tu nombre o como invitado. Si le picas al "TecNova" dorado, te lleva a cualquier p&aacute;gina.</span></li>
       <li><span class="steps__num">02</span><span><b>Elige</b> un producto del catálogo: pícale a la imagen.</span></li>
       <li><span class="steps__num">03</span><span><b>Características</b>: junto al $300, pícale para verlas.</span></li>
       <li><span class="steps__num">04</span><span><b>Agregar carrito</b>: cada pique suma una pieza.</span></li>
