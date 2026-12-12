@@ -364,45 +364,6 @@
     }
     .info__small { margin: 12px 0 0; font-size: 1.05rem; color: #8a8578; line-height: 1.7; }
     .info__small a { color: #d4af37; text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4); }
-    .plist { list-style: none; margin: 22px 0 0; padding: 0; width: 100%; }
-    .plist a {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 14px;
-      padding: 14px 0;
-      text-decoration: none;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      color: #f5f0e6;
-      font-size: 1.15rem;
-      transition: color 140ms ease;
-    }
-    .plist a:hover { color: #d4af37; }
-    .plist .price { color: #d4af37; font-size: 1rem; flex: none; }
-    .faq { margin: 24px 0 0; text-align: left; list-style: none; padding: 0; }
-    .faq__item { border-top: 1px solid rgba(212, 175, 55, 0.16); }
-    .faq__q {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      align-items: center;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 1.05rem;
-      color: #f5f0e6;
-      padding: 14px 0;
-      text-align: left;
-    }
-    .faq__sign { color: #d4af37; transition: transform 140ms ease; flex: none; }
-    .faq__item.open .faq__sign { transform: rotate(45deg); }
-    .faq__a { display: none; padding: 0 0 16px; color: #8a8578; line-height: 1.7; font-size: 0.98rem; }
-    .faq__item.open .faq__a { display: block; }
-    @media (prefers-reduced-motion: reduce) {
-      .faq__sign { transition: none; }
-    }
     @media (max-width: 480px) {
       .info { padding: 20px 18px 120px; }
     }
@@ -430,64 +391,10 @@
   </main>
   <section class="info" aria-label="Información TecNova">
     <div class="info__block">
-      <p class="info__over">Preguntas frecuentes</p>
-      <div class="info__line"></div>
-      <ul class="faq">
-        <li class="faq__item">
-          <button type="button" class="faq__q">¿Cómo compro?<span class="faq__sign">+</span></button>
-          <div class="faq__a"><p>Elige tu producto en el catálogo, toca "Pedir por WhatsApp" y te escribimos al momento para confirmar disponibilidad.</p></div>
-        </li>
-        <li class="faq__item">
-          <button type="button" class="faq__q">¿Cómo pago?<span class="faq__sign">+</span></button>
-          <div class="faq__a"><p>Pago en efectivo, directo al recibir tu producto. Sin vueltas.</p></div>
-        </li>
-        <li class="faq__item">
-          <button type="button" class="faq__q">¿Dónde entregan?<span class="faq__sign">+</span></button>
-          <div class="faq__a"><p>Por ahora entregamos solo en Ciudad Constitución, con entrega personal.</p></div>
-        </li>
-        <li class="faq__item">
-          <button type="button" class="faq__q">¿Cuánto cuestan?<span class="faq__sign">+</span></button>
-          <div class="faq__a"><p>Cada audífono del catálogo cuesta $300.</p></div>
-        </li>
-        <li class="faq__item">
-          <button type="button" class="faq__q">¿Qué horario atienden?<span class="faq__sign">+</span></button>
-          <div class="faq__a"><p>Atendemos de lunes a sábado, de 9am a 10pm.</p></div>
-        </li>
-      </ul>
-    </div>
-    <div class="info__block">
-      <p class="info__over">Ciudad Constitución</p>
-      <div class="info__line"></div>
-      <p class="info__big">Pago efectivo y entrega personal</p>
-      <p class="info__small">Entrega solo en Ciudad Constitución, por ahora.</p>
-    </div>
-    <div class="info__block">
-      <p class="info__over">El catálogo</p>
-      <div class="info__line"></div>
-      <ul class="plist">
-        <li><a href="producto-air.html">A10 Pro<span class="price">$300</span></a></li>
-        <li><a href="producto-boom.html">SmartBuds 2.0<span class="price">$300</span></a></li>
-        <li><a href="producto-03.html">Bsoon A9 Pro<span class="price">$300</span></a></li>
-        <li><a href="producto-04.html">Audífonos In-ear<span class="price">$300</span></a></li>
-      </ul>
-    </div>
-    <div class="info__block">
-      <p class="info__over">Contacto</p>
-      <div class="info__line"></div>
-      <p class="info__big"><a href="tel:+526131413525">613 141 3525</a></p>
-      <p class="info__small"><a target="_blank" rel="noopener" href="https://wa.me/526131413525">Escríbenos por WhatsApp</a></p>
-    </div>
-    <div class="info__block">
-      <p class="info__over">Horario</p>
-      <div class="info__line"></div>
-      <p class="info__big">Lunes a sábado</p>
-      <p class="info__small">De 9am a 10pm.</p>
-    </div>
-    <div class="info__block">
       <p class="info__over">Compra con confianza</p>
       <div class="info__line"></div>
       <p class="info__big">Entrega personal</p>
-      <p class="info__small">Trato directo con TecNova: recibes tu producto en mano y pagas en efectivo al recibirlo.</p>
+      <p class="info__small">Recibes tu producto en mano y pagas en efectivo al recibirlo.</p>
     </div>
   </section>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
@@ -504,15 +411,6 @@
         document.getElementById("link-sesion").href = "pagina.html?modo=sesion";
       }
     });
-  </script>
-  <script>
-    (function () {
-      document.querySelectorAll(".faq__q").forEach(function (q) {
-        q.addEventListener("click", function () {
-          q.parentElement.classList.toggle("open");
-        });
-      });
-    })();
   </script>
 </body>
 </html>

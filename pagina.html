@@ -479,6 +479,26 @@
       transition: color 140ms ease, transform 140ms ease;
     }
     .fav-btn.on { color: #d4af37; }
+    .cinfo { margin-top: 46px; width: 100%; text-align: center; align-self: center; }
+    .cinfo__over {
+      margin: 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #f5f0e6;
+      font-weight: 600;
+    }
+    .cinfo__line { width: 40px; height: 1px; background: #d4af37; margin: 16px auto 0; }
+    .cinfo__big {
+      margin: 22px 0 0;
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      color: #d4af37;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    .cinfo__small { margin: 12px 0 0; font-size: 1.05rem; color: #8a8578; line-height: 1.7; }
+    .cinfo__small a { color: #d4af37; text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4); }
+    .cinfo + .cinfo { border-top: 1px solid rgba(212, 175, 55, 0.22); margin-top: 48px; padding-top: 44px; }
     .faq { margin-top: 36px; text-align: left; }
     .faq__item { border-top: 1px solid rgba(212, 175, 55, 0.16); }
     .faq__q {
@@ -617,13 +637,6 @@
       <span>Productos seleccionados uno por uno</span>
     </div>
 
-    <div class="how rise rise--trust">
-      <p class="how__title">Cómo comprar</p>
-      <div class="how__step"><span class="how__num">01</span><span>Elige tu producto en el catálogo</span></div>
-      <div class="how__step"><span class="how__num">02</span><span>Toca “Pedir por WhatsApp” y te escribimos al momento</span></div>
-      <div class="how__step"><span class="how__num">03</span><span>Acordamos contigo la entrega y el pago, directo y sin vueltas</span></div>
-    </div>
-
     <div class="faq rise rise--trust">
       <p class="how__title">Preguntas frecuentes</p>
       <div class="faq__item">
@@ -646,6 +659,30 @@
         <button class="faq__q" type="button">¿En qué horario atienden?<span class="faq__sign">+</span></button>
         <div class="faq__a"><p>Atendemos de lunes a sábado, de 9am a 10pm.</p></div>
       </div>
+    </div>
+    <div class="cinfo rise rise--trust">
+      <p class="cinfo__over">Ciudad Constitución</p>
+      <div class="cinfo__line"></div>
+      <p class="cinfo__big">Pago efectivo y entrega personal</p>
+      <p class="cinfo__small">Entrega solo en Ciudad Constitución, por ahora.</p>
+    </div>
+    <div class="cinfo rise rise--trust">
+      <p class="cinfo__over">Contacto</p>
+      <div class="cinfo__line"></div>
+      <p class="cinfo__big"><a href="tel:+526131413525">613 141 3525</a></p>
+      <p class="cinfo__small"><a target="_blank" rel="noopener" href="https://wa.me/526131413525">Escríbenos por WhatsApp</a></p>
+    </div>
+    <div class="cinfo rise rise--trust">
+      <p class="cinfo__over">Horario</p>
+      <div class="cinfo__line"></div>
+      <p class="cinfo__big">Lunes a sábado</p>
+      <p class="cinfo__small">De 9am a 10pm.</p>
+    </div>
+    <div class="cinfo rise rise--trust">
+      <p class="cinfo__over">Compra con confianza</p>
+      <div class="cinfo__line"></div>
+      <p class="cinfo__big">Entrega personal</p>
+      <p class="cinfo__small">Recibes tu producto en mano y pagas en efectivo al recibirlo.</p>
     </div>
     <button id="to-top" class="to-top" type="button">↑ Subir</button>
   </main>
