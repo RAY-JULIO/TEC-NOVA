@@ -145,6 +145,7 @@
     .cart-name:hover { color: #d4af37; }
     .cart-qty { font-size: 0.85rem; color: #d4af37; letter-spacing: 0.1em; }
     .cart-price { font-size: 1rem; color: #d4af37; letter-spacing: 0.06em; }
+    .cart-right { margin-left: auto; display: flex; align-items: baseline; gap: 12px; flex: none; }
     .cart-remove {
       background: none;
       border: 0;
@@ -517,20 +518,17 @@
           wa.removeAttribute("href");
           return;
         }
-        var nombres = partes.map(function (p) {
-          return p.name + (p.n > 1 ? " (" + p.n + ")" : "");
-        });
-        var listaStr;
-        if (nombres.length === 1) {
-          listaStr = nombres[0];
-        } else {
-          var ult = nombres.pop();
-          listaStr = nombres.join(", ") + " y " + ult;
-        }
-        var saludo = "Hola TecNova.";
         var nombre = nombreCliente();
-        if (nombre) saludo = "Hola TecNova, soy " + nombre + ".";
-        var msg = saludo + " Pedí: " + listaStr + ". Total: $" + sum + ". Entrega: " + (entrega === "domicilio" ? "a domicilio" : "personal") + ". ¿Sigue disponible?";
+        var lineas = [];
+        lineas.push(nombre ? "Hola TecNova, soy " + nombre + "." : "Hola TecNova.");
+        lineas.push("Quiero pedir:");
+        partes.forEach(function (p) {
+          lineas.push("• " + p.name + (p.n > 1 ? " (" + p.n + ")" : ""));
+        });
+        lineas.push("Total: $" + sum);
+        lineas.push("Entrega: " + (entrega === "domicilio" ? "a domicilio" : "personal"));
+        lineas.push("¿Sigue disponible?");
+        var msg = lineas.join("\n");
         wa.href = "https://wa.me/526131413525?text=" + encodeURIComponent(msg);
       }
       function render() {
@@ -570,10 +568,13 @@
             save(c);
             render();
           });
+          var right = document.createElement("span");
+          right.className = "cart-right";
+          right.appendChild(p);
+          right.appendChild(b);
           li.appendChild(a);
           li.appendChild(q);
-          li.appendChild(p);
-          li.appendChild(b);
+          li.appendChild(right);
           list.appendChild(li);
         });
         totalPrice.textContent = "$" + (piezas * PRECIO);
