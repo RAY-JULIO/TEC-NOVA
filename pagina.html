@@ -352,6 +352,14 @@
       color: #8a8578;
       letter-spacing: 0.06em;
     }
+    .hello { cursor: pointer; }
+    .hello__hint {
+      margin: 26px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #d4af37;
+    }
     .hello[hidden] { display: none; }
     .account {
       position: fixed;
@@ -568,6 +576,7 @@
       <li class="menu__item"><span class="menu__index">04</span><a href="proximamente.html">Próximamente</a></li>
       <li class="menu__item"><span class="menu__index">05</span><a href="contacto.html">Ubicación</a></li>
       <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a><span class="menu__fav" id="fav-count"></span></li>
+      <li class="menu__item"><span class="menu__index">07</span><a href="carrito.html">Carrito</a><span class="menu__fav" id="car-count"></span></li>
     </ol>
   </nav>
   <span id="mode" class="mode">modo: invitado</span>
@@ -713,6 +722,7 @@
   <div id="hello" class="hello" hidden>
     <h2 class="hello__hi" id="hello-name">Hola</h2>
     <p class="hello__ask" id="hello-ask">¿Hoy qué vamos a encargar?</p>
+    <p class="hello__hint">Pícale para ver su carrito</p>
   </div>
 
   <script type="module">
@@ -779,6 +789,8 @@
 
     document.getElementById("account-close").addEventListener("click", () => { accountPanel.hidden = true; });
 
+    document.getElementById("hello").addEventListener("click", () => { window.location.href = "carrito.html"; });
+
     logoutBtn.addEventListener("click", async () => {
       localStorage.removeItem("tn-nombre");
       sessionStorage.removeItem("tn-hola");
@@ -811,6 +823,12 @@
         var fv = [];
         try { fv = JSON.parse(localStorage.getItem("tn-favs") || "[]"); } catch (e) {}
         if (fv.length) fc.textContent = "(" + fv.length + ")";
+      }
+      var cc = document.getElementById("car-count");
+      if (cc) {
+        var cr = [];
+        try { cr = JSON.parse(localStorage.getItem("tn-carro") || "[]"); } catch (e) {}
+        if (cr.length) cc.textContent = "(" + cr.length + ")";
       }
     })();
   </script>
