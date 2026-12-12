@@ -419,6 +419,8 @@
     .btn:hover { background: rgba(212, 175, 55, 0.08); }
     .btn--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
     .btn--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
+    .actions-duo { display: flex; gap: 12px; width: 100%; }
+    .actions-duo .btn { flex: 1; padding: 14px 8px; }
     .menu {
       position: fixed;
       inset: 0;
@@ -488,7 +490,7 @@
       color: #f5f0e6;
       font-weight: 600;
     }
-    .cinfo__line { width: 40px; height: 1px; background: #d4af37; margin: 16px auto 0; }
+    .cinfo__line { width: 84px; height: 2px; background: #d4af37; margin: 16px auto 0; }
     .cinfo__big {
       margin: 22px 0 0;
       font-size: clamp(1.5rem, 4.5vw, 2rem);
@@ -498,9 +500,10 @@
     }
     .cinfo__small { margin: 12px 0 0; font-size: 1.05rem; color: #8a8578; line-height: 1.7; }
     .cinfo__small a { color: #d4af37; text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4); }
-    .cinfo + .cinfo { border-top: 1px solid rgba(212, 175, 55, 0.22); margin-top: 48px; padding-top: 44px; }
+    .cinfo + .cinfo { border-top: 2px solid rgba(212, 175, 55, 0.35); margin-top: 48px; padding-top: 44px; }
     .faq { margin-top: 36px; text-align: left; }
-    .faq__item { border-top: 1px solid rgba(212, 175, 55, 0.16); }
+    .faq__line { width: 84px; height: 2px; background: #d4af37; margin: 14px 0 0; }
+    .faq__item { border-top: 2px solid rgba(212, 175, 55, 0.38); }
     .faq__q {
       width: 100%;
       display: flex;
@@ -639,6 +642,7 @@
 
     <div class="faq rise rise--trust">
       <p class="how__title">Preguntas frecuentes</p>
+      <div class="faq__line" aria-hidden="true"></div>
       <div class="faq__item">
         <button class="faq__q" type="button">¿Cómo compro?<span class="faq__sign">+</span></button>
         <div class="faq__a"><p>Elige tu producto en el catálogo, toca “Pedir por WhatsApp” y te escribimos al momento para confirmar disponibilidad.</p></div>
@@ -696,9 +700,12 @@
       <p class="account__name" id="account-name">—</p>
       <p class="account__email" id="account-email">Gmail: próximamente</p>
       <div class="account__actions">
-        <a class="btn btn--quiet" href="favoritos.html">Ver mis favoritos</a>
-        <button id="logout" class="btn" type="button">Cerrar sesión</button>
-        <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
+        <a class="btn" href="favoritos.html">Ver favoritos</a>
+        <a class="btn btn--quiet" href="contacto.html">Ubicación</a>
+        <div class="actions-duo">
+          <button id="account-close" class="btn btn--quiet" type="button">Cerrar</button>
+          <button id="logout" class="btn btn--quiet" type="button">Cerrar sesión</button>
+        </div>
       </div>
     </div>
   </section>
@@ -716,7 +723,13 @@
     const params = new URLSearchParams(window.location.search);
     const modeEl = document.getElementById("mode");
     const modoSesion = params.get("modo") === "sesion";
-    modeEl.textContent = modoSesion ? "modo: sesión" : "modo: invitado";
+    let nombreLS = "";
+    try { nombreLS = localStorage.getItem("tn-nombre") || ""; } catch (e) {}
+    if (nombreLS) {
+      modeEl.textContent = "Hola, " + nombreLS.split(" ")[0];
+    } else {
+      modeEl.textContent = modoSesion ? "modo: sesión" : "modo: invitado";
+    }
 
     function primerNombre(user) {
       const n = (user && (user.displayName || localStorage.getItem("tn-nombre"))) || "";
@@ -735,11 +748,14 @@
       const nombreHola = primerNombre(user);
       if (user) {
         modeEl.textContent = nombreHola ? "Hola, " + nombreHola : "modo: sesión";
-      } else if (!modoSesion) {
+      } else if (nombreLS) {
+        modeEl.textContent = "Hola, " + nombreLS.split(" ")[0];
+      } else {
         modeEl.textContent = "modo: invitado";
       }
-      accountName.textContent = user ? ((user.displayName || localStorage.getItem("tn-nombre")) || "Mi cuenta") : "Invitado";
-      accountEmail.textContent = "Gmail: próximamente";
+      const nombreCuenta = (user && (user.displayName || nombreLS)) || nombreLS || (user ? "Mi cuenta" : "Invitado");
+      accountName.textContent = nombreCuenta;
+      accountEmail.textContent = ((user || nombreLS) ? "Sesión" : "Invitado") + " · Gmail: próximamente";
       if (user && params.get("cuenta") === "1") {
         sessionStorage.setItem("tn-hola", "1");
         accountPanel.hidden = false;
@@ -777,8 +793,15 @@
   <script>
     (function () {
       var m = document.getElementById("menu");
-      document.getElementById("brand").addEventListener("click", function () { m.hidden = false; });
-      document.getElementById("menu-close").addEventListener("click", function () { m.hidden = true; });
+      var modeBadge = document.getElementById("mode");
+      document.getElementById("brand").addEventListener("click", function () {
+        m.hidden = false;
+        if (modeBadge) modeBadge.hidden = true;
+      });
+      document.getElementById("menu-close").addEventListener("click", function () {
+        m.hidden = true;
+        if (modeBadge) modeBadge.hidden = false;
+      });
       var ses = document.querySelector('#menu a[href="cuenta.html"]');
       if (ses && localStorage.getItem("tn-nombre")) {
         ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");

@@ -17,6 +17,8 @@
   <style>
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -354,16 +356,71 @@
       color: #f5f0e6;
       font-weight: 600;
     }
-    .info__line { width: 40px; height: 1px; background: #d4af37; margin: 16px auto 0; }
+    .info__line { width: 84px; height: 2px; background: #d4af37; margin: 16px auto 0; }
     .info__big {
-      margin: 22px 0 0;
-      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      margin: 18px 0 0;
+      font-size: clamp(1.25rem, 3.6vw, 1.6rem);
       color: #d4af37;
       font-weight: 500;
       letter-spacing: 0.06em;
     }
-    .info__small { margin: 12px 0 0; font-size: 1.05rem; color: #8a8578; line-height: 1.7; }
+    .info__small { margin: 10px 0 0; font-size: 1rem; color: #8a8578; line-height: 1.7; }
     .info__small a { color: #d4af37; text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4); }
+    .scroll-hint {
+      margin: 54px 0 0;
+      display: inline-flex;
+      opacity: 0.7;
+      transition: opacity 140ms ease;
+      animation: hint-bounce 1.8s ease-in-out infinite;
+    }
+    .scroll-hint:hover { opacity: 1; }
+    @keyframes hint-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .plist-btn {
+      margin: 26px 0 0;
+      font-family: inherit;
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 12px 26px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .plist-btn:hover { background: rgba(212, 175, 55, 0.08); }
+    .plist { margin: 22px 0 0; width: 100%; text-align: left; }
+    .plist[hidden] { display: none; }
+    .plist__title {
+      margin: 0 0 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #8a8578;
+    }
+    .plist__item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 2px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      color: #f5f0e6;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 140ms ease;
+    }
+    .plist__item:hover { color: #d4af37; }
+    .plist__index { font-size: 0.72rem; letter-spacing: 0.2em; color: #d4af37; min-width: 22px; flex: none; }
+    .plist__price { margin-left: auto; color: #d4af37; font-size: 0.95rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-hint { animation: none; transition: none; }
+      .plist-btn, .plist__item { transition: none; }
+    }
+
     @media (max-width: 480px) {
       .info { padding: 20px 18px 120px; }
     }
@@ -388,13 +445,25 @@
     </nav>
     <p class="hint rise rise--hint">Elige cómo entrar</p>
     <a class="tutorial-link rise rise--hint" href="tutorial.html">Tutorial</a>
+    <a class="scroll-hint" href="#info" aria-label="Bajar a la información">
+      <svg width="24" height="13" viewBox="0 0 24 13" aria-hidden="true"><path d="M1 1l11 10L23 1" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>
+    </a>
   </main>
-  <section class="info" aria-label="Información TecNova">
+  <section id="info" class="info" aria-label="Información TecNova">
     <div class="info__block">
       <p class="info__over">Compra con confianza</p>
       <div class="info__line"></div>
       <p class="info__big">Entrega personal</p>
       <p class="info__small">Recibes tu producto en mano y pagas en efectivo al recibirlo.</p>
+      <button id="plist-btn" class="plist-btn" type="button" aria-expanded="false" aria-controls="plist">Ver productos disponibles</button>
+      <div id="plist" class="plist" hidden>
+        <p class="plist__title">Productos disponibles — audífonos</p>
+        <a class="plist__item" href="producto-air.html"><span class="plist__index">01</span>A10 Pro<span class="plist__price">$300</span></a>
+        <a class="plist__item" href="producto-boom.html"><span class="plist__index">02</span>SmartBuds 2.0<span class="plist__price">$300</span></a>
+        <a class="plist__item" href="producto-03.html"><span class="plist__index">03</span>Bsoon A9 Pro<span class="plist__price">$300</span></a>
+        <a class="plist__item" href="producto-04.html"><span class="plist__index">04</span>Audífonos In-ear<span class="plist__price">$300</span></a>
+        <a class="plist__item" href="proximamente.html"><span class="plist__index">05</span>Próximamente<span class="plist__price">Muy pronto</span></a>
+      </div>
     </div>
   </section>
   <footer class="footer rise rise--footer">© <span id="year"></span> TecNova</footer>
@@ -411,6 +480,19 @@
         document.getElementById("link-sesion").href = "pagina.html?modo=sesion";
       }
     });
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("plist-btn");
+      var plist = document.getElementById("plist");
+      if (!btn || !plist) return;
+      btn.addEventListener("click", function () {
+        var open = plist.hidden;
+        plist.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Ocultar productos" : "Ver productos disponibles";
+      });
+    })();
   </script>
 </body>
 </html>
