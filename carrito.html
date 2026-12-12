@@ -385,8 +385,8 @@
         <svg class="cart-entrega__chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>
       </button>
       <div id="entrega-menu" class="cart-entrega__menu" hidden>
-        <button type="button" data-val="personal">Entrega personal — pagas en efectivo al recibirlo</button>
-        <button type="button" data-val="domicilio">A domicilio</button>
+        <button type="button" data-val="personal">Entrega personal — acordamos dónde vernos y pagas en efectivo</button>
+        <button type="button" data-val="domicilio">A domicilio — me pasas tu ubicación y te lo llevo</button>
       </div>
     </div>
     <div class="cart-actions rise rise--text" id="cart-actions" hidden>
@@ -530,7 +530,7 @@
         var saludo = "Hola TecNova.";
         var nombre = nombreCliente();
         if (nombre) saludo = "Hola TecNova, soy " + nombre + ".";
-        var msg = saludo + " Pedí: " + listaStr + ". Total: $" + sum + ". Entrega: " + (entrega === "domicilio" ? "a domicilio" : "entrega personal") + ". ¿Sigue disponible?";
+        var msg = saludo + " Pedí: " + listaStr + ". Total: $" + sum + ". Entrega: " + (entrega === "domicilio" ? "a domicilio (le mando mi ubicación)" : "personal (acordamos dónde vernos)") + ". ¿Sigue disponible?";
         wa.href = "https://wa.me/526131413525?text=" + encodeURIComponent(msg);
       }
       function render() {
