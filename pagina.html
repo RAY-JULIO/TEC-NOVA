@@ -645,7 +645,7 @@
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
 
-    <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
+    <button id="voz-btn" class="voz-btn" type="button">Buscar con tu voz</button>
     <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
 
     <div class="cat-extra">
@@ -965,8 +965,20 @@
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       var btn = document.getElementById("voz-btn");
       var msg = document.getElementById("voz-msg");
-      if (!SR || !btn) return;
-      btn.hidden = false;
+      if (!btn) return;
+      if (!SR) {
+        btn.addEventListener("click", function () {
+          msg.textContent = "Tu navegador no soporta la voz aquí. Ábrela en Chrome para hablar con el asistente.";
+        });
+        return;
+      }
+      if (window.location.search.indexOf("v=1") !== -1 || window.location.hash.indexOf("voz") !== -1) {
+        var tools = document.querySelector(".tools");
+        if (tools) {
+          var smoothV = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          tools.scrollIntoView({ behavior: smoothV ? "smooth" : "auto", block: "center" });
+        }
+      }
       var prods = [
         { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez", "pantalla"], nombre: "A10 Pro" },
         { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0" },
