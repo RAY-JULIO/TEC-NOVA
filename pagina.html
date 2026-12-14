@@ -1020,9 +1020,34 @@
           var dicho = "";
           for (var i = 0; i < res.length; i++) dicho += " " + res[i].transcript;
           var q = norm(dicho);
-          if (/ (quiz|no se|no se que|ayudame|recomienda|recomiendame) /.test(q)) {
-            msg.textContent = "No hay problema: pícale a Haz el quiz aquí abajo y te ayudo a elegir.";
-            hablar("No hay problema. Pícale al botón de haz el quiz y te ayudo a elegir.");
+          function di(texto, hablado) {
+            msg.textContent = texto;
+            hablar(hablado || texto);
+          }
+          if (/ (como compro|como funciona|como pido|como pago|ayuda|ayudame|no se|no se que|quiz|recomiendame|empezar) /.test(q)) {
+            di("Es fácil: elige un producto, pícale a Agregar carrito y pídele por WhatsApp. Pagas cuando lo tengas en tu mano. O dime qué buscas.", "Es fácil. Eliges tu producto, le pica a agregar carrito y pides por WhatsApp. Pagas cuando lo tengas en tu mano. O dime qué buscas.");
+            return;
+          }
+          if (/ (entrega|domicilio|envio|llevan|cuando llega|cuando recibo|donde entregan) /.test(q)) {
+            di("Entrego en Ciudad Constitución: entrega personal por $20, acordamos dónde vernos; o a domicilio por $50, me pasas tu ubicación y te lo llevo.", "Entrego en Ciudad Constitución. Entrega personal por veinte pesos: acordamos dónde vernos. O a domicilio por cincuenta pesos: me pasas tu ubicación y te lo llevo.");
+            return;
+          }
+          if (/ (horario|atienden|abierto|abren|que hora) /.test(q)) {
+            di("Atendemos de lunes a sábado, de 9 de la mañana a 10 de la noche.", "Atendemos de lunes a sábado, de nueve de la mañana a diez de la noche.");
+            return;
+          }
+          if (/ (whatsapp|numero|telefono|llamada|llamarte|contacto) /.test(q)) {
+            di("Mi WhatsApp es 613 141 3525. También está en la página de contacto.", "Mi WhatsApp es el seis, uno, tres. Uno, cuatro, uno. Tres, cinco, dos, cinco.");
+            return;
+          }
+          if (/ (mas barato|mas economico|baratos) /.test(q)) {
+            di("El más barato son los Audífonos In-ear: $150. Te los muestro aquí.", "El más barato son los audífonos In ear, a ciento cincuenta pesos. Te los muestro aquí.");
+            marcar(prods[3]);
+            return;
+          }
+          if (/ (el mejor|mejor audifono|los mejores|cuál es mejor|cual es mejor|cual recomiendas) /.test(q)) {
+            di("El más completo es el A10 Pro: pantalla, traducción con IA y 36 horas de batería, a $190.", "El más completo es el A diez pro. Pantalla, traducción con inteligencia artificial y treinta y seis horas de batería, a ciento noventa pesos.");
+            marcar(prods[0]);
             return;
           }
           var limpio = q.replace(RELLENOS, " ");
@@ -1036,16 +1061,21 @@
           if (hit) {
             marcar(hit);
             if (quierePrecio) {
-              msg.textContent = "El " + hit.nombre + " cuesta $" + hit.precio + ".";
-              hablar("El " + hit.nombre + " cuesta " + hit.precio + " pesos.");
+              di("El " + hit.nombre + " cuesta $" + hit.precio + ".", "El " + hit.nombre + " cuesta " + hit.precio + " pesos.");
             } else {
-              msg.textContent = "Aquí está: " + hit.nombre + " — $" + hit.precio;
-              hablar("Aquí está el " + hit.nombre + ". Cuesta " + hit.precio + " pesos.");
+              di("Aquí está: " + hit.nombre + " — $" + hit.precio, "Aquí está el " + hit.nombre + ". Cuesta " + hit.precio + " pesos.");
             }
-          } else {
-            msg.textContent = "No te entendí. Di un nombre: A10 Pro, SmartBuds, Bsoon o In-ear.";
-            hablar("No te entendí bien. Di el nombre de un producto: A diez pro, Smartbuds, Bsun, o In ear.");
+            return;
           }
+          if (/ (hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|holaa) /.test(q)) {
+            di("¡Hola! Bienvenido a TecNova. Dime qué audífono buscas: A10 Pro, SmartBuds, Bsoon o In-ear.", "¡Hola! Bienvenido a TecNova. Dime qué audífono buscas. Tengo A diez pro, Smartbuds, Bsun, o In ear.");
+            return;
+          }
+          if (/ (gracias|muchas gracias|adios|chao|bye|hasta luego) /.test(q)) {
+            di("¡Con gusto! Aquí estoy si necesitas algo más.", "¡Con gusto! Aquí estoy si necesitas algo más.");
+            return;
+          }
+          di("No te entendí. Di un nombre: A10 Pro, SmartBuds, Bsoon o In-ear. O pregúntame por la entrega, el horario o cómo comprar.", "No te entendí bien. Di el nombre de un producto, o pregúntame por la entrega, el horario, o cómo comprar.");
         };
         rec.onend = reset;
         rec.onerror = function (ev) {
