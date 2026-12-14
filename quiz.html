@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Responde 3 preguntas y te decimos qué audífonos TecNova van contigo. Desde $150 en Ciudad Constitución." />
+  <title>TecNova — ¿Qué audífonos van contigo?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #f5f0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    ::selection { background: rgba(212, 175, 55, 0.85); color: #0a0a0a; }
+    .frame { position: fixed; inset: 24px; border: 1px solid rgba(212, 175, 55, 0.3); pointer-events: none; }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: min(58vmin, 540px);
+      color: rgba(212, 175, 55, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+    .corner { position: fixed; width: 14px; height: 14px; border-color: #d4af37; border-style: solid; border-width: 0; pointer-events: none; }
+    .corner--tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
+    .corner--tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
+    .corner--bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
+    .corner--br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
+    .brand {
+      position: fixed;
+      top: 44px;
+      left: 56px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #d4af37;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 2px;
+      z-index: 2;
+    }
+    .brand:hover { letter-spacing: 0.46em; }
+    .footer {
+      position: fixed;
+      bottom: 46px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #6b665c;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .rise {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .fade { opacity: 0; animation: fade 800ms ease 100ms forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .fade { animation: none; opacity: 1; transform: none; }
+      .btn, .q-opt, .cat-link { transition: none; }
+    }
+    @media (max-width: 480px) {
+      .frame { inset: 14px; }
+      .brand { top: 36px; left: 32px; }
+      .footer { display: none; }
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      width: min(560px, 100%);
+      position: relative;
+      z-index: 1;
+    }
+    .panel__overline {
+      margin: 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #8a8578;
+    }
+    .panel__title {
+      margin: 14px 0 0;
+      font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+      font-weight: 500;
+      color: #f5f0e6;
+      letter-spacing: 0.06em;
+    }
+    .panel__line {
+      width: 40px;
+      height: 1px;
+      margin: 24px 0 26px;
+      background: #d4af37;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+    @keyframes grow { to { transform: scaleX(1); } }
+    .panel__desc {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: #8a8578;
+    }
+    .q-step { margin: 22px 0 0; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: #6b665c; }
+    .q-title { margin: 10px 0 0; font-size: 1.4rem; font-weight: 500; color: #f5f0e6; }
+    .q-opts { list-style: none; margin: 20px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .q-opt {
+      font-family: inherit;
+      font-size: 1rem;
+      color: #f5f0e6;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 14px 18px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .q-opt:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
+    .result { width: 100%; display: none; }
+    .result.on { display: flex; flex-direction: column; align-items: center; }
+    .result img { width: min(220px, 70%); height: 160px; object-fit: contain; margin-top: 18px; }
+    .result__name { margin: 14px 0 0; font-size: 1.6rem; font-weight: 500; color: #f5f0e6; }
+    .result__price { margin: 4px 0 0; font-size: 1.25rem; color: #d4af37; letter-spacing: 0.08em; }
+    .result__line { width: 40px; height: 1px; margin: 16px 0; background: #d4af37; }
+    .result ul { list-style: none; margin: 0; padding: 0; color: #8a8578; font-size: 1rem; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
+    .result li::before { content: "— "; color: #d4af37; }
+    .result__note { margin: 16px 0 0; font-size: 0.92rem; color: #8a8578; }
+    .panel__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 30px;
+      width: 100%;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid #d4af37;
+      padding: 15px 26px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .btn:hover { background: rgba(212, 175, 55, 0.08); }
+    .btn--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
+    .btn--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
+    .cat-link {
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a8578;
+      border: none;
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .cat-link:hover { color: #d4af37; }
+    .menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      opacity: 0;
+      animation: fade 400ms ease forwards;
+    }
+    .menu[hidden] { display: none; }
+    .menu__logo {
+      margin: 0 0 30px;
+      font-size: 1.25rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #d4af37;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      user-select: none;
+    }
+    .menu__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+    .menu__item { display: flex; align-items: baseline; gap: 18px; justify-content: center; }
+    .menu__index { font-size: 0.7rem; letter-spacing: 0.2em; color: #6b665c; }
+    .menu__fav { color: #d4af37; font-size: 0.85rem; }
+    .menu__item a { font-size: clamp(1.5rem, 4.5vw, 2.3rem); font-weight: 500; color: #f5f0e6; text-decoration: none; letter-spacing: 0.08em; transition: color 140ms ease; }
+    .menu__item a:hover { color: #d4af37; }
+    .menu__close {
+      position: fixed;
+      top: 44px;
+      right: 56px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+      background: transparent;
+      border: 1px solid rgba(138, 133, 120, 0.35);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
+    @media (min-width: 900px) {
+      .panel { width: min(640px, 100%); padding: 48px 56px 96px; }
+      .q-title { font-size: 1.6rem; }
+      .q-opt { font-size: 1.1rem; padding: 16px 20px; }
+      .result img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark fade" aria-hidden="true">TN</div>
+  <div class="frame"></div>
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+  <button id="brand" class="brand" type="button">TecNova</button>
+  <nav id="menu" class="menu" hidden aria-label="Menú">
+    <button id="menu-close" class="menu__close" type="button">Cerrar</button>
+    <div class="menu__logo" aria-hidden="true">TecNova</div>
+    <ol class="menu__list">
+      <li class="menu__item"><span class="menu__index">01</span><a href="index.html">Portada</a></li>
+      <li class="menu__item"><span class="menu__index">02</span><a href="cuenta.html">Sesión</a></li>
+      <li class="menu__item"><span class="menu__index">03</span><a href="pagina.html">Catálogo</a></li>
+      <li class="menu__item"><span class="menu__index">04</span><a href="proximamente.html">Próximamente</a></li>
+      <li class="menu__item"><span class="menu__index">05</span><a href="contacto.html">Ubicación</a></li>
+      <li class="menu__item"><span class="menu__index">06</span><a href="favoritos.html">Favoritos</a><span class="menu__fav" id="fav-count"></span></li>
+      <li class="menu__item"><span class="menu__index">07</span><a href="carrito.html">Carrito</a><span class="menu__fav" id="car-count"></span></li>
+    </ol>
+  </nav>
+  <main class="panel">
+    <p class="panel__overline rise rise--overline">TecNova — Quiz</p>
+    <h1 class="panel__title rise rise--title">¿Qué audífonos van contigo?</h1>
+    <div class="panel__line"></div>
+    <p class="panel__desc rise rise--desc">Responde 3 preguntas y te digo cuál te conviene.</p>
+
+    <div id="quiz" class="rise rise--desc" style="width: 100%;">
+      <p class="q-step" id="q-step"></p>
+      <p class="q-title" id="q-title"></p>
+      <div class="q-opts" id="q-opts"></div>
+    </div>
+
+    <div id="result" class="result">
+      <img id="r-img" src="" alt="" onerror="this.style.display='none'" />
+      <p class="result__name" id="r-name"></p>
+      <p class="result__price" id="r-price"></p>
+      <div class="result__line" aria-hidden="true"></div>
+      <ul id="r-list"></ul>
+      <p class="result__note">Pago en efectivo al recibirlo en mano. Entrega personal o a domicilio.</p>
+      <div class="panel__actions">
+        <a id="r-link" class="btn" href="pagina.html">Ver producto</a>
+        <button id="r-again" class="btn btn--quiet" type="button">Repetir quiz</button>
+        <a class="btn" href="comparar.html">Comparar los 4 modelos</a>
+      </div>
+    </div>
+
+    <div class="panel__actions rise rise--actions" id="quiz-exit">
+      <a class="btn btn--quiet" href="pagina.html">Ir al catálogo</a>
+    </div>
+  </main>
+  <footer class="footer rise rise--actions">© <span id="year"></span> TecNova</footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    (function () {
+      var m = document.getElementById("menu");
+      document.getElementById("brand").addEventListener("click", function () {
+        m.hidden = false;
+      });
+      document.getElementById("menu-close").addEventListener("click", function () {
+        m.hidden = true;
+      });
+      var ses = document.querySelector('#menu a[href="cuenta.html"]');
+      if (ses && localStorage.getItem("tn-nombre")) {
+        ses.setAttribute("href", "pagina.html?modo=sesion&cuenta=1");
+      }
+      var fc = document.getElementById("fav-count");
+      if (fc) {
+        var fv = [];
+        try { fv = JSON.parse(localStorage.getItem("tn-favs") || "[]"); } catch (e) {}
+        if (fv.length) fc.textContent = "(" + fv.length + ")";
+      }
+      var cc = document.getElementById("car-count");
+      if (cc) {
+        var cr = {};
+        try {
+          var cj = JSON.parse(localStorage.getItem("tn-carro") || "{}");
+          if (Array.isArray(cj)) {
+            cj.forEach(function (x) { cr[x] = 1; });
+          } else if (cj && typeof cj === "object") {
+            cr = cj;
+          }
+        } catch (e) {}
+        var tot = 0;
+        Object.keys(cr).forEach(function (k) { tot += cr[k] || 0; });
+        if (tot) cc.textContent = "(" + tot + ")";
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var QS = [
+        { q: "\u00bfPara qu\u00e9 los quieres?", opts: [
+          { t: "Para m\u00fasica y llamadas", s: { air: 1, boom: 1 } },
+          { t: "Para traducir conversaciones", s: { air: 2, boom: 1 } },
+          { t: "Para el d\u00eda a d\u00eda, algo sencillo", s: { inear: 2 } },
+          { t: "Para regalar", s: { boom: 1, inear: 1 } }
+        ] },
+        { q: "\u00bfQu\u00e9 te importa m\u00e1s?", opts: [
+          { t: "Que dure mucho la bater\u00eda", s: { boom: 2, air: 1 } },
+          { t: "Tecnolog\u00eda y pantalla", s: { b9: 2, air: 1 } },
+          { t: "El precio m\u00e1s bajo", s: { inear: 3 } },
+          { t: "Que se vean elegantes", s: { b9: 1, boom: 1 } }
+        ] },
+        { q: "\u00bfCu\u00e1nto quieres gastar?", opts: [
+          { t: "Lo menos posible", s: { inear: 2 } },
+          { t: "Hasta $190", s: { air: 1, boom: 1 } },
+          { t: "Los $200 est\u00e1n bien", s: { b9: 2 } }
+        ] }
+      ];
+      var P = {
+        air: { name: "A10 Pro", price: 190, href: "producto-air.html", img: "img/air.jpg", b: ["Pantalla t\u00e1ctil en el estuche", "Traducci\u00f3n IA en 4 modos", "Hasta 36 horas de bater\u00eda"] },
+        boom: { name: "SmartBuds 2.0", price: 190, href: "producto-boom.html", img: "img/boom.jpg", b: ["Reloj inteligente incluido", "Hasta 60 horas de bater\u00eda", "Audio digital hasta 96 kHz"] },
+        b9: { name: "Bsoon A9 Pro", price: 200, href: "producto-03.html", img: "img/03.jpg", b: ["Estuche con pantalla digital", "Cancelaci\u00f3n de ruido", "Estuche de 500 mAh USB-C"] },
+        inear: { name: "Aud\u00edfonos In-ear", price: 150, href: "producto-04.html", img: "img/04.jpg", b: ["Estuche con tapa transparente", "Indicador de bater\u00eda", "El m\u00e1s accesible"] }
+      };
+      var ORDEN = ["inear", "boom", "air", "b9"];
+      var quiz = document.getElementById("quiz");
+      var result = document.getElementById("result");
+      var exit = document.getElementById("quiz-exit");
+      var stepEl = document.getElementById("q-step");
+      var titleEl = document.getElementById("q-title");
+      var optsEl = document.getElementById("q-opts");
+      var idx = 0;
+      var score = {};
+      function showQ() {
+        var q = QS[idx];
+        stepEl.textContent = (idx + 1) + " de " + QS.length;
+        titleEl.textContent = q.q;
+        optsEl.textContent = "";
+        q.opts.forEach(function (o) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "q-opt";
+          b.textContent = o.t;
+          b.addEventListener("click", function () {
+            Object.keys(o.s).forEach(function (k) {
+              score[k] = (score[k] || 0) + o.s[k];
+            });
+            idx++;
+            if (idx < QS.length) showQ();
+            else finish();
+          });
+          optsEl.appendChild(b);
+        });
+      }
+      function finish() {
+        var win = null;
+        ORDEN.forEach(function (k) {
+          if (win === null || (score[k] || 0) > (score[win] || 0)) win = k;
+        });
+        var d = P[win];
+        var img = document.getElementById("r-img");
+        img.style.display = "";
+        img.src = d.img;
+        document.getElementById("r-name").textContent = d.name;
+        document.getElementById("r-price").textContent = "$" + d.price;
+        var ul = document.getElementById("r-list");
+        ul.textContent = "";
+        d.b.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        var link = document.getElementById("r-link");
+        link.href = d.href;
+        link.textContent = "Ver " + d.name;
+        quiz.style.display = "none";
+        exit.style.display = "none";
+        result.classList.add("on");
+      }
+      document.getElementById("r-again").addEventListener("click", function () {
+        idx = 0;
+        score = {};
+        result.classList.remove("on");
+        quiz.style.display = "";
+        exit.style.display = "";
+        showQ();
+      });
+      showQ();
+    })();
+  </script>
+</body>
+</html>

@@ -550,6 +550,7 @@
     @media (prefers-reduced-motion: reduce) {
       .to-top { transition: none; }
       .voz-btn { transition: none; }
+      .cat-link { transition: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .fav-btn, .faq__sign { transition: none; }
@@ -558,6 +559,24 @@
     @media (min-width: 900px) {
       .catalog { width: min(760px, 100%); }
     }
+    .cat-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .cat-link {
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 12px 22px;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .cat-link:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
+    .cat-link--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
+    .cat-link--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
     .voz-btn {
       font-family: inherit;
       font-size: 0.85rem;
@@ -577,6 +596,25 @@
     .voz-btn.on { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
     .voz-msg { margin: 6px 0 0; font-size: 0.92rem; color: #8a8578; min-height: 1.2em; }
     .product.voz-hit { border-bottom-color: #d4af37; background: rgba(212, 175, 55, 0.08); }
+    .social-toast {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 3;
+      background: #111110;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-left: 3px solid #d4af37;
+      color: #f5f0e6;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      max-width: min(320px, calc(100vw - 40px));
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 160ms ease, transform 160ms ease;
+      pointer-events: none;
+    }
+    .social-toast.on { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .social-toast { transition: none; } }
   </style>
 </head>
 <body>
@@ -609,6 +647,11 @@
 
     <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
     <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
+
+    <div class="cat-extra">
+      <a class="cat-link" href="quiz.html">\u00bfNo sabes cu\u00e1l elegir? Haz el quiz</a>
+      <a class="cat-link cat-link--quiet" href="comparar.html">Comparar los 4 modelos</a>
+    </div>
 
     <a class="product rise rise--one" href="producto-air.html">
       <span class="product__index">01</span>
@@ -1003,6 +1046,30 @@
         };
         try { rec.start(); } catch (e) { reset(); }
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var PRODUCTS = ["A10 Pro", "SmartBuds 2.0", "Bsoon A9 Pro", "Aud\u00edfonos In-ear"];
+      var toast = document.createElement("div");
+      toast.className = "social-toast";
+      toast.setAttribute("role", "status");
+      var txt = document.createElement("span");
+      toast.appendChild(txt);
+      document.body.appendChild(toast);
+      var shown = 0;
+      var MAX = 3;
+      function show() {
+        if (shown >= MAX) return;
+        shown++;
+        var p = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+        txt.textContent = "\uD83D\uDED2 Alguien de Ciudad Constituci\u00f3n pidi\u00f3 un " + p + " por WhatsApp";
+        toast.classList.add("on");
+        setTimeout(function () { toast.classList.remove("on"); }, 6000);
+        if (shown < MAX) setTimeout(show, 45000 + Math.floor(Math.random() * 25000));
+      }
+      setTimeout(show, 12000);
     })();
   </script>
 </body>
