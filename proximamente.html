@@ -143,6 +143,8 @@
       .corner-btn--left { left: 30px; bottom: 28px; }
       .corner-btn--right { right: 30px; bottom: 28px; }
       .footer { display: none; }
+      .panel { padding: 20px 18px; }
+      .btn { padding: 14px 20px; }
     }
     .panel {
       display: flex;
@@ -285,7 +287,13 @@
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
 
     @media (min-width: 900px) {
-      .panel { width: min(640px, 100%); }
+      .panel { width: min(780px, 100%); }
+      .panel__title { font-size: clamp(2.2rem, 3.6vw, 3rem); }
+      .panel__price { font-size: clamp(2.4rem, 4vw, 3.2rem); }
+      .panel__desc { font-size: 1.25rem; }
+      .benefits { flex-direction: row; justify-content: center; gap: 36px; margin-top: 40px; }
+      .panel__actions { flex-direction: row; width: auto; gap: 18px; margin-top: 44px; }
+      .panel__actions .btn { padding: 15px 40px; }
     }
   </style>
 </head>

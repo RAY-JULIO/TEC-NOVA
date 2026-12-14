@@ -194,6 +194,7 @@
       .frame { inset: 14px; }
       .brand { top: 36px; left: 32px; }
       .footer { bottom: 30px; }
+      .panel { padding: 20px 18px; }
     }
     .menu {
       position: fixed;
@@ -242,7 +243,12 @@
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
 
     @media (min-width: 900px) {
-      .panel { width: min(620px, 100%); }
+      .panel { width: min(720px, 100%); }
+      .panel__title { font-size: clamp(2.4rem, 4vw, 3.2rem); }
+      .panel__text { font-size: 1.25rem; }
+      .contact-list { margin-top: 40px; gap: 20px; }
+      .contact__row { font-size: 1.2rem; }
+      .contact__label { min-width: 140px; font-size: 0.72rem; }
     }
   </style>
 </head>

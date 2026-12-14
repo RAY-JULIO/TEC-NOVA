@@ -261,6 +261,22 @@
       .side { display: none; }
       .choice { min-width: 200px; padding: 15px 30px; }
       .footer { bottom: 30px; }
+      .cover__line { margin: 22px 0 48px; }
+      .hint { margin: 44px 0 0; }
+      .tutorial-link { margin-top: 18px; }
+      .scroll-hint { margin-top: 44px; }
+    }
+
+    @media (min-width: 900px) {
+      .cover__name { font-size: clamp(2.6rem, 4vw, 3.6rem); }
+      .choices { flex-direction: row; gap: 18px; }
+      .choice { min-width: 280px; }
+      .hint { margin: 44px 0 0; }
+      .info { width: min(760px, 100%); padding: 28px 24px 140px; }
+      .info__big { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+      .info__small { font-size: 1.08rem; }
+      .plist__item { font-size: 1.25rem; padding: 16px 2px; }
+      .plist__price { font-size: 1.05rem; }
     }
     .brand {
       position: fixed;

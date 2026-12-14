@@ -206,6 +206,7 @@
       .frame { inset: 14px; }
       .brand { top: 36px; left: 32px; }
       .footer { bottom: 30px; }
+      .panel { padding: 20px 18px; }
     }
     .menu {
       position: fixed;
@@ -254,7 +255,12 @@
     .menu__close:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
 
     @media (min-width: 900px) {
-      .panel { width: min(620px, 100%); }
+      .panel { width: min(720px, 100%); }
+      .panel__title { font-size: clamp(2.4rem, 4vw, 3.2rem); }
+      .fav-list { margin-top: 38px; }
+      .fav-row { padding: 20px 4px; }
+      .fav-name { font-size: 1.35rem; }
+      .fav-price { font-size: 1.1rem; }
     }
   </style>
 </head>
