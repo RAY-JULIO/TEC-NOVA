@@ -646,7 +646,7 @@
     <div class="catalog__line"></div>
 
     <div class="tools">
-      <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
+      <button id="voz-btn" class="voz-btn" type="button">Buscar con tu voz</button>
       <a class="cat-link" href="quiz.html">¿No sabes cuál elegir? Haz el quiz</a>
       <a class="cat-link cat-link--quiet" href="comparar.html">Comparar los 4 modelos</a>
     </div>
@@ -964,8 +964,20 @@
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       var btn = document.getElementById("voz-btn");
       var msg = document.getElementById("voz-msg");
-      if (!SR || !btn) return;
-      btn.hidden = false;
+      if (!btn) return;
+      if (!SR) {
+        btn.addEventListener("click", function () {
+          msg.textContent = "Tu navegador no soporta la voz aquí. Ábrela en Chrome para hablar con el asistente.";
+        });
+        return;
+      }
+      if (window.location.search.indexOf("v=1") !== -1 || window.location.hash.indexOf("voz") !== -1) {
+        var tools = document.querySelector(".tools");
+        if (tools) {
+          var smoothV = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          tools.scrollIntoView({ behavior: smoothV ? "smooth" : "auto", block: "center" });
+        }
+      }
       var prods = [
         { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez"], nombre: "A10 Pro", precio: 190,
           dura: { txt: "El A10 Pro dura hasta 36 horas con el estuche: 5 horas por carga de los audífonos.", hab: "El A diez pro dura hasta treinta y seis horas con el estuche: cinco horas por carga." },

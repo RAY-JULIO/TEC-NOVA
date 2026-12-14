@@ -169,6 +169,18 @@
       transition: border-color 140ms ease;
     }
     .tutorial-link:hover { border-color: #d4af37; }
+    .ia-link {
+      margin: 14px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a8578;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(138, 133, 120, 0.4);
+      padding-bottom: 4px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .ia-link:hover { color: #d4af37; border-color: #d4af37; }
     .hint {
       margin: 56px 0 0;
       font-size: 0.72rem;
@@ -419,6 +431,7 @@
       html { scroll-behavior: auto; }
       .scroll-hint { animation: none; transition: none; }
       .plist-btn, .plist__item { transition: none; }
+      .ia-link { transition: none; }
     }
 
     @media (max-width: 480px) {
@@ -445,6 +458,7 @@
     </nav>
     <p class="hint rise rise--hint">Elige cómo entrar</p>
     <a class="tutorial-link rise rise--hint" href="tutorial.html">Tutorial</a>
+    <a class="ia-link rise rise--hint" href="pagina.html?v=1">Habla con el asistente</a>
     <a class="scroll-hint" href="#info" aria-label="Bajar a la información">
       <svg width="24" height="13" viewBox="0 0 24 13" aria-hidden="true"><path d="M1 1l11 10L23 1" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>
     </a>
