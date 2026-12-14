@@ -664,14 +664,24 @@
     @keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
     .sello { width: 58px; height: 58px; margin: 0 auto 14px; border: 1px solid #d4af37; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #d4af37; font-size: 1.5rem; box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.12), inset 0 0 0 3px rgba(212, 175, 55, 0.2); }
     @media (hover: hover) and (pointer: fine) {
-      .cur { position: fixed; top: 0; left: 0; width: 22px; height: 22px; border: 1px solid rgba(212, 175, 55, 0.75); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: width 140ms ease, height 140ms ease, background-color 140ms ease, opacity 200ms ease; opacity: 0; }
+      .cur { position: fixed; top: 0; left: 0; width: 13px; height: 13px; border: 1px solid rgba(212, 175, 55, 0.75); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: width 140ms ease, height 140ms ease, background-color 140ms ease, opacity 200ms ease; opacity: 0; }
       .cur.on { opacity: 1; }
-      .cur.grande { width: 44px; height: 44px; background: rgba(212, 175, 55, 0.1); }
+      .cur.grande { width: 26px; height: 26px; background: rgba(212, 175, 55, 0.1); }
     }
+    button:active, .choice:active, a.btn:active, a.cat-link:active, a.product:active { transform: scale(0.97); }
+    .product { transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease; }
+    .progreso { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: #d4af37; z-index: 50; transition: width 120ms linear; }
+    .anuncio { display: inline-block; margin: 0 0 16px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.4); padding: 8px 16px; border-radius: 999px; }
+    .fav-btn.late { animation: latido 420ms ease; }
+    @keyframes latido { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 60% { transform: scale(0.92); } 100% { transform: scale(1); } }
+    .product__price { font-weight: 600; }
     @media (prefers-reduced-motion: reduce) {
       .carga { animation: none; display: none; }
       .eq i { animation: none; transform: scaleY(0.6); }
       .cur { transition: none; }
+      .fav-btn.late { animation: none; }
+      .progreso { transition: none; }
+      button:active, .choice:active, a.btn:active, a.cat-link:active, a.product:active { transform: none; }
     }
     @media (max-width: 480px) {
       .sound-btn { top: 34px; }
@@ -685,6 +695,7 @@
     <span class="carga__line"></span>
   </div>
   <div id="cur" class="cur" aria-hidden="true"></div>
+  <div id="progreso" class="progreso" aria-hidden="true"></div>
   <div class="watermark fade" aria-hidden="true">TN</div>
   <div class="frame"></div>
   <div class="corner corner--tl"></div>
@@ -709,6 +720,7 @@
   <button id="sound-btn" class="sound-btn" type="button" aria-label="Silenciar el sonido">🔊</button>
 
   <main class="catalog">
+    <p class="anuncio">🤝 Entrega personal en Ciudad Constitución — pagas al recibir</p>
     <p class="catalog__overline rise rise--overline">TecNova</p>
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
@@ -1344,6 +1356,25 @@
       });
       var carga = document.getElementById("carga");
       if (carga) setTimeout(function () { if (carga.parentNode) carga.parentNode.removeChild(carga); }, 1900);
+      var pro = document.getElementById("progreso");
+      if (pro) {
+        var upd = function () {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          pro.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + "%";
+        };
+        window.addEventListener("scroll", upd, { passive: true });
+        window.addEventListener("resize", upd);
+        upd();
+      }
+      document.addEventListener("click", function (e) {
+        var f = e.target.closest && e.target.closest(".fav-btn");
+        if (!f) return;
+        f.classList.remove("late");
+        void f.offsetWidth;
+        f.classList.add("late");
+        setTimeout(function () { f.classList.remove("late"); }, 460);
+      });
     })();
   </script>
 </body>

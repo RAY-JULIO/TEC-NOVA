@@ -469,14 +469,18 @@
     @keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
     button.ia-link { background: transparent; border: 0; border-bottom: 1px solid rgba(138, 133, 120, 0.4); cursor: pointer; font-family: inherit; }
     @media (hover: hover) and (pointer: fine) {
-      .cur { position: fixed; top: 0; left: 0; width: 22px; height: 22px; border: 1px solid rgba(212, 175, 55, 0.75); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: width 140ms ease, height 140ms ease, background-color 140ms ease, opacity 200ms ease; opacity: 0; }
+      .cur { position: fixed; top: 0; left: 0; width: 13px; height: 13px; border: 1px solid rgba(212, 175, 55, 0.75); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: width 140ms ease, height 140ms ease, background-color 140ms ease, opacity 200ms ease; opacity: 0; }
       .cur.on { opacity: 1; }
-      .cur.grande { width: 44px; height: 44px; background: rgba(212, 175, 55, 0.1); }
+      .cur.grande { width: 26px; height: 26px; background: rgba(212, 175, 55, 0.1); }
     }
+    button:active, .choice:active, a.btn:active { transform: scale(0.97); }
+    .plist__price { font-weight: 600; }
+    @view-transition { navigation: auto; }
     @media (prefers-reduced-motion: reduce) {
       .carga { animation: none; display: none; }
       .eq i { animation: none; transform: scaleY(0.6); }
       .cur { transition: none; }
+      button:active, .choice:active, a.btn:active { transform: none; }
     }
     @media (max-width: 480px) {
       .sound-btn { top: 34px; }
