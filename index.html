@@ -9,6 +9,7 @@
   <meta property="og:description" content="Productos seleccionados uno por uno. Compra directa y simple, con trato personal por WhatsApp." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TecNova" />
+  <link rel="manifest" href="manifest.json" />
   <title>TecNova</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='40' fill='%23d4af37' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -453,9 +454,42 @@
     @media (max-width: 480px) {
       .info { padding: 20px 18px 120px; }
     }
+
+    /* --- Nivel PC: carga, cursor, sonido, ondas, app --- */
+    .carga { position: fixed; inset: 0; background: #0a0a0a; z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; animation: carga-bye 400ms ease 1.2s forwards; }
+    .carga__logo { font-size: clamp(1.6rem, 6vw, 2.6rem); font-weight: 400; color: #d4af37; animation: carga-logo 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .carga__line { width: 40px; height: 1px; background: #d4af37; transform-origin: left center; transform: scaleX(0); animation: grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards; }
+    @keyframes carga-logo { from { opacity: 0; letter-spacing: 0.14em; } to { opacity: 1; letter-spacing: 0.4em; } }
+    @keyframes carga-bye { to { opacity: 0; visibility: hidden; } }
+    .sound-btn { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 4; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.45); background: rgba(10, 10, 10, 0.6); color: #d4af37; font-size: 0.95rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 140ms ease, background-color 140ms ease; }
+    .sound-btn:hover { border-color: #d4af37; background: rgba(212, 175, 55, 0.08); }
+    .sound-btn.off { color: #6b665c; border-color: rgba(107, 102, 92, 0.4); }
+    .eq { display: flex; align-items: flex-end; gap: 4px; height: 30px; margin: 14px 0 0; opacity: 0.85; }
+    .eq i { width: 3px; height: 100%; background: #d4af37; opacity: 0.5; transform-origin: bottom; animation: eq 1.3s ease-in-out infinite; }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+    button.ia-link { background: transparent; border: 0; border-bottom: 1px solid rgba(138, 133, 120, 0.4); cursor: pointer; font-family: inherit; }
+    @media (hover: hover) and (pointer: fine) {
+      .cur { position: fixed; top: 0; left: 0; width: 22px; height: 22px; border: 1px solid rgba(212, 175, 55, 0.75); border-radius: 50%; pointer-events: none; z-index: 999; transform: translate(-50%, -50%); transition: width 140ms ease, height 140ms ease, background-color 140ms ease, opacity 200ms ease; opacity: 0; }
+      .cur.on { opacity: 1; }
+      .cur.grande { width: 44px; height: 44px; background: rgba(212, 175, 55, 0.1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carga { animation: none; display: none; }
+      .eq i { animation: none; transform: scaleY(0.6); }
+      .cur { transition: none; }
+    }
+    @media (max-width: 480px) {
+      .sound-btn { top: 34px; }
+      .eq { height: 22px; }
+    }
   </style>
 </head>
 <body>
+  <div id="carga" class="carga" aria-hidden="true">
+    <span class="carga__logo">TECNOVA</span>
+    <span class="carga__line"></span>
+  </div>
+  <div id="cur" class="cur" aria-hidden="true"></div>
   <div class="watermark fade" aria-hidden="true">TN</div>
   <div class="frame"></div>
   <div class="corner corner--tl"></div>
@@ -463,11 +497,13 @@
   <div class="corner corner--bl"></div>
   <div class="corner corner--br"></div>
   <span class="brand" aria-hidden="true">TecNova</span>
+  <button id="sound-btn" class="sound-btn" type="button" aria-label="Silenciar el sonido">🔊</button>
 
   <span class="side rise rise--side">TecNova — Acceso</span>
   <main class="cover">
     <h1 class="cover__name rise rise--name">TECNOVA</h1>
     <div class="cover__line grow"></div>
+    <div class="eq" aria-hidden="true"><i style="animation-delay:0.0s"></i><i style="animation-delay:0.09s"></i><i style="animation-delay:0.18s"></i><i style="animation-delay:0.27s"></i><i style="animation-delay:0.36s"></i><i style="animation-delay:0.45s"></i><i style="animation-delay:0.54s"></i><i style="animation-delay:0.63s"></i><i style="animation-delay:0.72s"></i><i style="animation-delay:0.81s"></i><i style="animation-delay:0.9s"></i><i style="animation-delay:0.99s"></i><i style="animation-delay:1.08s"></i><i style="animation-delay:1.17s"></i></div>
     <nav class="choices">
       <a id="link-sesion" class="choice choice--primary rise rise--primary" href="cuenta.html">Sesión</a>
       <a class="choice choice--muted rise rise--muted" href="pagina.html?modo=invitado">Invitado</a>
@@ -475,6 +511,7 @@
     <p class="hint rise rise--hint">Elige cómo entrar</p>
     <a class="tutorial-link rise rise--hint" href="tutorial.html">Tutorial</a>
     <a class="ia-link rise rise--hint" href="pagina.html?v=1">Habla con el asistente</a>
+    <button id="instalar" class="ia-link rise rise--hint" type="button" hidden>Instalar la app</button>
     <a class="scroll-hint" href="#info" aria-label="Bajar a la información">
       <svg width="24" height="13" viewBox="0 0 24 13" aria-hidden="true"><path d="M1 1l11 10L23 1" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>
     </a>
@@ -521,6 +558,72 @@
         plist.hidden = !open;
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = open ? "Ocultar productos" : "Ver productos disponibles";
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); }); }
+    (function () {
+      var fino = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      var cur = document.getElementById("cur");
+      var SEL = "button, a, input, .choice, .plist__item";
+      if (fino && cur) {
+        document.addEventListener("mousemove", function (e) {
+          cur.classList.add("on");
+          cur.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px) translate(-50%,-50%)";
+        });
+        document.addEventListener("mouseover", function (e) {
+          cur.classList.toggle("grande", !!(e.target.closest && e.target.closest(SEL)));
+        });
+        document.documentElement.addEventListener("mouseleave", function () { cur.classList.remove("on"); });
+        var mags = document.querySelectorAll(".choice, .tutorial-link, .ia-link, .plist-btn, .sound-btn");
+        mags.forEach(function (m) {
+          m.addEventListener("mousemove", function (e) {
+            var r = m.getBoundingClientRect();
+            var dx = e.clientX - (r.left + r.width / 2);
+            var dy = e.clientY - (r.top + r.height / 2);
+            m.style.transform = (m.classList.contains("sound-btn") ? "translateX(-50%) " : "") + "translate(" + dx * 0.16 + "px," + dy * 0.16 + "px)";
+          });
+          m.addEventListener("mouseleave", function () { m.style.transform = ""; });
+        });
+      }
+      var on = true;
+      try { on = localStorage.getItem("tn-sonido") !== "0"; } catch (e) {}
+      var sb = document.getElementById("sound-btn");
+      function pintar() { if (sb) { sb.textContent = on ? "\uD83D\uDD0A" : "\uD83D\uDD07"; sb.classList.toggle("off", !on); } }
+      pintar();
+      if (sb) sb.addEventListener("click", function (e) { e.stopPropagation(); on = !on; try { localStorage.setItem("tn-sonido", on ? "1" : "0"); } catch (er) {} pintar(); });
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = null;
+      document.addEventListener("click", function (e) {
+        if (!on || !AC) return;
+        if (!(e.target.closest && e.target.closest(SEL))) return;
+        try {
+          ac = ac || new AC();
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine"; o.frequency.value = 760;
+          var t = ac.currentTime;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+          o.connect(g); g.connect(ac.destination);
+          o.start(t); o.stop(t + 0.18);
+        } catch (er) {}
+      });
+      var carga = document.getElementById("carga");
+      if (carga) setTimeout(function () { if (carga.parentNode) carga.parentNode.removeChild(carga); }, 1900);
+    })();
+    (function () {
+      var ib = document.getElementById("instalar");
+      var deferred = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        if (ib) ib.hidden = false;
+      });
+      if (ib) ib.addEventListener("click", function () {
+        if (deferred) { deferred.prompt(); deferred = null; }
+        else { ib.textContent = "En Chrome: menú (3 puntos) → Agregar a pantalla de inicio"; }
       });
     })();
   </script>
