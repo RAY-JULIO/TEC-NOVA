@@ -442,12 +442,11 @@
   <script>
     (function () {
       var DATA = {
-        air: { name: "A10 Pro", href: "producto-air.html" },
-        boom: { name: "SmartBuds 2.0", href: "producto-boom.html" },
-        b9: { name: "Bsoon A9 Pro", href: "producto-03.html" },
-        inear: { name: "Audífonos In-ear", href: "producto-04.html" }
+        air: { name: "A10 Pro", href: "producto-air.html", precio: 190 },
+        boom: { name: "SmartBuds 2.0", href: "producto-boom.html", precio: 190 },
+        b9: { name: "Bsoon A9 Pro", href: "producto-03.html", precio: 200 },
+        inear: { name: "Audífonos In-ear", href: "producto-04.html", precio: 150 }
       };
-      var PRECIO = 300;
       var list = document.getElementById("cart-list");
       var empty = document.getElementById("cart-empty");
       var totalBox = document.getElementById("cart-total");
@@ -507,13 +506,14 @@
         var cr = read();
         var ids = Object.keys(cr).filter(function (id) { return DATA[id] && cr[id] > 0; });
         var piezas = 0;
+        var sum = 0;
         var partes = [];
         ids.forEach(function (id) {
           var n = cr[id];
           piezas += n;
+          sum += DATA[id].precio * n;
           partes.push({ name: DATA[id].name, n: n });
         });
-        var sum = piezas * PRECIO;
         if (!partes.length) {
           wa.removeAttribute("href");
           return;
@@ -541,10 +541,12 @@
         entregaBox.hidden = !hay;
         actions.hidden = !hay;
         var piezas = 0;
+        var sum = 0;
         ids.forEach(function (id) {
           var d = DATA[id];
           var n = cr[id];
           piezas += n;
+          sum += d.precio * n;
           var li = document.createElement("li");
           li.className = "cart-row";
           var a = document.createElement("a");
@@ -556,7 +558,7 @@
           q.textContent = n > 1 ? "(" + n + ")" : "";
           var p = document.createElement("span");
           p.className = "cart-price";
-          p.textContent = "$" + (PRECIO * n);
+          p.textContent = "$" + (d.precio * n);
           var b = document.createElement("button");
           b.className = "cart-remove";
           b.type = "button";
@@ -577,7 +579,7 @@
           li.appendChild(right);
           list.appendChild(li);
         });
-        totalPrice.textContent = "$" + (piezas * PRECIO);
+        totalPrice.textContent = "$" + sum;
         var cc = document.getElementById("car-count");
         if (cc) cc.textContent = piezas ? "(" + piezas + ")" : "";
         armarMensaje();
