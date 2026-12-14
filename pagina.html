@@ -559,7 +559,7 @@
     @media (min-width: 900px) {
       .catalog { width: min(760px, 100%); }
     }
-    .cat-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .tools { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; align-items: center; }
     .cat-link {
       font-family: inherit;
       font-size: 0.85rem;
@@ -588,7 +588,7 @@
       border-radius: 999px;
       padding: 12px 22px;
       cursor: pointer;
-      margin: 10px 0 4px;
+      margin: 0;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .voz-btn:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
@@ -645,13 +645,12 @@
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
 
-    <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
-    <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
-
-    <div class="cat-extra">
-      <a class="cat-link" href="quiz.html">\u00bfNo sabes cu\u00e1l elegir? Haz el quiz</a>
+    <div class="tools">
+      <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
+      <a class="cat-link" href="quiz.html">¿No sabes cuál elegir? Haz el quiz</a>
       <a class="cat-link cat-link--quiet" href="comparar.html">Comparar los 4 modelos</a>
     </div>
+    <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
 
     <a class="product rise rise--one" href="producto-air.html">
       <span class="product__index">01</span>
@@ -968,14 +967,14 @@
       if (!SR || !btn) return;
       btn.hidden = false;
       var prods = [
-        { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez", "pantalla"], nombre: "A10 Pro" },
-        { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0" },
-        { sel: "producto-03.html", kw: ["bsoon", "b9", "a9", "a 9", "b soon"], nombre: "Bsoon A9 Pro" },
-        { sel: "producto-04.html", kw: ["inear", "in ear", "in-ear", "transparente", "oreja"], nombre: "Aud\u00edfonos In-ear" },
-        { sel: "proximamente.html", kw: ["proximamente", "nuevo"], nombre: "Pr\u00f3ximamente" }
+        { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez"], nombre: "A10 Pro", precio: 190 },
+        { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0", precio: 190 },
+        { sel: "producto-03.html", kw: ["bsoon", "bsun", "b9", "a9", "a 9", "b soon"], nombre: "Bsoon A9 Pro", precio: 200 },
+        { sel: "producto-04.html", kw: ["inear", "in ear", "in-ear", "x55", "transparente", "oreja"], nombre: "Audífonos In-ear", precio: 150 }
       ];
+      var RELLENOS = / (quiero|quisiera|dame|busca|buscar|buscame|muéstrame|muestrame|muestra|ver|me interesa|por favor|el|la|los|las|un|una|unos|unas|de|del|audífonos|audifonos|audífono|audifono|par|cuánto|cuanto|cuesta|cuestan|vale|precio|es|está|esta) /g;
       function norm(s) {
-        return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+        return (" " + s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ");
       }
       function hablar(txt) {
         try {
@@ -987,6 +986,15 @@
           window.speechSynthesis.speak(u);
         } catch (e) {}
       }
+      function marcar(hit) {
+        var card = document.querySelector('a[href="' + hit.sel + '"]');
+        var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (card) {
+          card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+          card.classList.add("voz-hit");
+          setTimeout(function () { card.classList.remove("voz-hit"); }, 3000);
+        }
+      }
       var rec = null;
       var activo = false;
       function reset() {
@@ -997,7 +1005,7 @@
       btn.addEventListener("click", function () {
         if (activo) { try { rec.stop(); } catch (e) {} return; }
         try { rec = new SR(); } catch (e) {
-          msg.textContent = "Tu navegador no deja usar el micr\u00f3fono.";
+          msg.textContent = "Tu navegador no deja usar el micrófono.";
           return;
         }
         rec.lang = "es-MX";
@@ -1005,43 +1013,49 @@
         rec.maxAlternatives = 3;
         activo = true;
         btn.classList.add("on");
-        btn.textContent = "Escuchando\u2026 (pica para parar)";
-        msg.textContent = "Di el nombre del producto, por ejemplo: A10 Pro";
+        btn.textContent = "Escuchando… (pica para parar)";
+        msg.textContent = "Dime algo como: quiero el A10 Pro, o cuánto cuesta el In-ear";
         rec.onresult = function (ev) {
           var res = ev.results[ev.results.length - 1];
           var dicho = "";
           for (var i = 0; i < res.length; i++) dicho += " " + res[i].transcript;
           var q = norm(dicho);
+          if (/ (quiz|no se|no se que|ayudame|recomienda|recomiendame) /.test(q)) {
+            msg.textContent = "No hay problema: pícale a Haz el quiz aquí abajo y te ayudo a elegir.";
+            hablar("No hay problema. Pícale al botón de haz el quiz y te ayudo a elegir.");
+            return;
+          }
+          var limpio = q.replace(RELLENOS, " ");
+          var quierePrecio = / (cuanto|cuesta|cuestan|precio|vale) /.test(q);
           var hit = null;
           for (var j = 0; j < prods.length && !hit; j++) {
             for (var k = 0; k < prods[j].kw.length; k++) {
-              if (q.indexOf(prods[j].kw[k]) !== -1) { hit = prods[j]; break; }
+              if (limpio.indexOf(prods[j].kw[k]) !== -1 || q.indexOf(prods[j].kw[k]) !== -1) { hit = prods[j]; break; }
             }
           }
           if (hit) {
-            var card = document.querySelector('a[href="' + hit.sel + '"]');
-            var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (card) {
-              card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
-              card.classList.add("voz-hit");
-              setTimeout(function () { card.classList.remove("voz-hit"); }, 3000);
+            marcar(hit);
+            if (quierePrecio) {
+              msg.textContent = "El " + hit.nombre + " cuesta $" + hit.precio + ".";
+              hablar("El " + hit.nombre + " cuesta " + hit.precio + " pesos.");
+            } else {
+              msg.textContent = "Aquí está: " + hit.nombre + " — $" + hit.precio;
+              hablar("Aquí está el " + hit.nombre + ". Cuesta " + hit.precio + " pesos.");
             }
-            msg.textContent = "Aqu\u00ed est\u00e1: " + hit.nombre;
-            hablar("Aqu\u00ed est\u00e1 el " + hit.nombre);
           } else {
-            msg.textContent = "No encontr\u00e9 lo que dijiste. Repite el nombre del producto.";
-            hablar("No encontr\u00e9 ese producto. Di el nombre del que buscas.");
+            msg.textContent = "No te entendí. Di un nombre: A10 Pro, SmartBuds, Bsoon o In-ear.";
+            hablar("No te entendí bien. Di el nombre de un producto: A diez pro, Smartbuds, Bsun, o In ear.");
           }
         };
         rec.onend = reset;
         rec.onerror = function (ev) {
           reset();
           if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
-            msg.textContent = "No me dieron permiso de usar el micr\u00f3fono.";
+            msg.textContent = "No me dieron permiso de usar el micrófono.";
           } else if (ev.error === "no-speech") {
-            msg.textContent = "No te escuch\u00e9. P\u00edcale otra vez y habla.";
+            msg.textContent = "No te escuché. Pícale otra vez y habla.";
           } else {
-            msg.textContent = "El micr\u00f3fono no funciona aqu\u00ed. Prueba en Chrome.";
+            msg.textContent = "El micrófono no funciona aquí. Prueba en Chrome.";
           }
         };
         try { rec.start(); } catch (e) { reset(); }
