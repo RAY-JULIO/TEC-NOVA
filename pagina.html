@@ -549,6 +549,7 @@
     .to-top:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); }
     @media (prefers-reduced-motion: reduce) {
       .to-top { transition: none; }
+      .voz-btn { transition: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .fav-btn, .faq__sign { transition: none; }
@@ -557,6 +558,25 @@
     @media (min-width: 900px) {
       .catalog { width: min(760px, 100%); }
     }
+    .voz-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d4af37;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 12px 22px;
+      cursor: pointer;
+      margin: 10px 0 4px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .voz-btn:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
+    .voz-btn[hidden] { display: none; }
+    .voz-btn.on { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
+    .voz-msg { margin: 6px 0 0; font-size: 0.92rem; color: #8a8578; min-height: 1.2em; }
+    .product.voz-hit { border-bottom-color: #d4af37; background: rgba(212, 175, 55, 0.08); }
   </style>
 </head>
 <body>
@@ -586,6 +606,9 @@
     <p class="catalog__overline rise rise--overline">TecNova</p>
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
+
+    <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
+    <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
 
     <a class="product rise rise--one" href="producto-air.html">
       <span class="product__index">01</span>
@@ -891,6 +914,95 @@
           window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
         });
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var btn = document.getElementById("voz-btn");
+      var msg = document.getElementById("voz-msg");
+      if (!SR || !btn) return;
+      btn.hidden = false;
+      var prods = [
+        { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez", "pantalla"], nombre: "A10 Pro" },
+        { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0" },
+        { sel: "producto-03.html", kw: ["bsoon", "b9", "a9", "a 9", "b soon"], nombre: "Bsoon A9 Pro" },
+        { sel: "producto-04.html", kw: ["inear", "in ear", "in-ear", "transparente", "oreja"], nombre: "Aud\u00edfonos In-ear" },
+        { sel: "proximamente.html", kw: ["proximamente", "nuevo"], nombre: "Pr\u00f3ximamente" }
+      ];
+      function norm(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+      }
+      function hablar(txt) {
+        try {
+          if (!window.speechSynthesis) return;
+          var u = new SpeechSynthesisUtterance(txt);
+          u.lang = "es-MX";
+          u.rate = 1;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      var rec = null;
+      var activo = false;
+      function reset() {
+        activo = false;
+        btn.classList.remove("on");
+        btn.textContent = "Buscar con tu voz";
+      }
+      btn.addEventListener("click", function () {
+        if (activo) { try { rec.stop(); } catch (e) {} return; }
+        try { rec = new SR(); } catch (e) {
+          msg.textContent = "Tu navegador no deja usar el micr\u00f3fono.";
+          return;
+        }
+        rec.lang = "es-MX";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        activo = true;
+        btn.classList.add("on");
+        btn.textContent = "Escuchando\u2026 (pica para parar)";
+        msg.textContent = "Di el nombre del producto, por ejemplo: A10 Pro";
+        rec.onresult = function (ev) {
+          var res = ev.results[ev.results.length - 1];
+          var dicho = "";
+          for (var i = 0; i < res.length; i++) dicho += " " + res[i].transcript;
+          var q = norm(dicho);
+          var hit = null;
+          for (var j = 0; j < prods.length && !hit; j++) {
+            for (var k = 0; k < prods[j].kw.length; k++) {
+              if (q.indexOf(prods[j].kw[k]) !== -1) { hit = prods[j]; break; }
+            }
+          }
+          if (hit) {
+            var card = document.querySelector('a[href="' + hit.sel + '"]');
+            var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (card) {
+              card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+              card.classList.add("voz-hit");
+              setTimeout(function () { card.classList.remove("voz-hit"); }, 3000);
+            }
+            msg.textContent = "Aqu\u00ed est\u00e1: " + hit.nombre;
+            hablar("Aqu\u00ed est\u00e1 el " + hit.nombre);
+          } else {
+            msg.textContent = "No encontr\u00e9 lo que dijiste. Repite el nombre del producto.";
+            hablar("No encontr\u00e9 ese producto. Di el nombre del que buscas.");
+          }
+        };
+        rec.onend = reset;
+        rec.onerror = function (ev) {
+          reset();
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            msg.textContent = "No me dieron permiso de usar el micr\u00f3fono.";
+          } else if (ev.error === "no-speech") {
+            msg.textContent = "No te escuch\u00e9. P\u00edcale otra vez y habla.";
+          } else {
+            msg.textContent = "El micr\u00f3fono no funciona aqu\u00ed. Prueba en Chrome.";
+          }
+        };
+        try { rec.start(); } catch (e) { reset(); }
+      });
     })();
   </script>
 </body>
