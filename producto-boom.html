@@ -414,6 +414,25 @@
       .actions-duo { flex-wrap: wrap; }
       .car-arrow { width: 26px; height: 26px; }
     }
+    .social-toast {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 3;
+      background: #111110;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-left: 3px solid #d4af37;
+      color: #f5f0e6;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      max-width: min(320px, calc(100vw - 40px));
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 160ms ease, transform 160ms ease;
+      pointer-events: none;
+    }
+    .social-toast.on { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .social-toast { transition: none; } }
   </style>
 </head>
 <body>
@@ -706,6 +725,30 @@
       });
       buildDots();
       render();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var PRODUCTS = ["A10 Pro", "SmartBuds 2.0", "Bsoon A9 Pro", "Aud\u00edfonos In-ear"];
+      var toast = document.createElement("div");
+      toast.className = "social-toast";
+      toast.setAttribute("role", "status");
+      var txt = document.createElement("span");
+      toast.appendChild(txt);
+      document.body.appendChild(toast);
+      var shown = 0;
+      var MAX = 3;
+      function show() {
+        if (shown >= MAX) return;
+        shown++;
+        var p = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+        txt.textContent = "\uD83D\uDED2 Alguien de Ciudad Constituci\u00f3n pidi\u00f3 un " + p + " por WhatsApp";
+        toast.classList.add("on");
+        setTimeout(function () { toast.classList.remove("on"); }, 6000);
+        if (shown < MAX) setTimeout(show, 45000 + Math.floor(Math.random() * 25000));
+      }
+      setTimeout(show, 12000);
     })();
   </script>
 </body>
