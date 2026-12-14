@@ -559,8 +559,8 @@
     @media (min-width: 900px) {
       .catalog { width: min(760px, 100%); }
     }
-    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; align-items: stretch; }
-    .tools .voz-btn { grid-column: 1 / -1; }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; align-items: stretch; }
+    .tools .voz-btn { grid-column: 1 / -1; }
     .cat-link {
       font-family: inherit;
       font-size: 0.85rem;
@@ -578,10 +578,15 @@
     .cat-link:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
     .cat-link--quiet { color: #8a8578; border-color: rgba(138, 133, 120, 0.35); }
     .cat-link--quiet:hover { color: #d4af37; border-color: rgba(212, 175, 55, 0.5); background: transparent; }
-    @media (max-width: 480px) {
-      .tools .cat-link { font-size: 0.66rem; letter-spacing: 0.1em; padding: 12px 6px; }
-      .tools .voz-btn { font-size: 0.78rem; }
-    }
+    @media (max-width: 480px) {
+      .tools .cat-link { font-size: 0.66rem; letter-spacing: 0.1em; padding: 12px 6px; }
+      .tools .voz-btn { font-size: 0.78rem; }
+    }
+    @media (min-width: 900px) {
+      .tools { grid-template-columns: auto auto auto; justify-content: center; }
+      .tools .voz-btn { grid-column: auto; }
+      .tools .cat-link, .tools .voz-btn { padding: 13px 30px; }
+    }
     .voz-btn {
       font-family: inherit;
       font-size: 0.85rem;
