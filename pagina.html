@@ -559,7 +559,7 @@
     @media (min-width: 900px) {
       .catalog { width: min(760px, 100%); }
     }
-    .cat-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .tools { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; align-items: center; }
     .cat-link {
       font-family: inherit;
       font-size: 0.85rem;
@@ -588,7 +588,7 @@
       border-radius: 999px;
       padding: 12px 22px;
       cursor: pointer;
-      margin: 10px 0 4px;
+      margin: 0;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .voz-btn:hover { background: rgba(212, 175, 55, 0.08); border-color: #d4af37; }
@@ -645,13 +645,12 @@
     <h1 class="catalog__title rise rise--title">Catálogo</h1>
     <div class="catalog__line"></div>
 
-    <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
-    <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
-
-    <div class="cat-extra">
-      <a class="cat-link" href="quiz.html">\u00bfNo sabes cu\u00e1l elegir? Haz el quiz</a>
+    <div class="tools">
+      <button id="voz-btn" class="voz-btn" type="button" hidden>Buscar con tu voz</button>
+      <a class="cat-link" href="quiz.html">¿No sabes cuál elegir? Haz el quiz</a>
       <a class="cat-link cat-link--quiet" href="comparar.html">Comparar los 4 modelos</a>
     </div>
+    <p id="voz-msg" class="voz-msg" aria-live="polite"></p>
 
     <a class="product rise rise--one" href="producto-air.html">
       <span class="product__index">01</span>
@@ -968,14 +967,34 @@
       if (!SR || !btn) return;
       btn.hidden = false;
       var prods = [
-        { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez", "pantalla"], nombre: "A10 Pro" },
-        { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0" },
-        { sel: "producto-03.html", kw: ["bsoon", "b9", "a9", "a 9", "b soon"], nombre: "Bsoon A9 Pro" },
-        { sel: "producto-04.html", kw: ["inear", "in ear", "in-ear", "transparente", "oreja"], nombre: "Aud\u00edfonos In-ear" },
-        { sel: "proximamente.html", kw: ["proximamente", "nuevo"], nombre: "Pr\u00f3ximamente" }
+        { sel: "producto-air.html", kw: ["a10", "a 10", "air", "a diez"], nombre: "A10 Pro", precio: 190,
+          dura: { txt: "El A10 Pro dura hasta 36 horas con el estuche: 5 horas por carga de los audífonos.", hab: "El A diez pro dura hasta treinta y seis horas con el estuche: cinco horas por carga." },
+          pant: { txt: "Sí: pantalla táctil en el estuche. Ves tus avisos, cambias canciones y pones tu foto.", hab: "Sí: pantalla táctil en el estuche. Ves tus avisos, cambias canciones y pones tu foto." },
+          trad: { txt: "El A10 Pro traduce con IA en 4 modos: interpretación, traductor, modo libre y llamadas.", hab: "El A diez pro traduce con inteligencia artificial en cuatro modos: interpretación, traductor, modo libre y llamadas." },
+          ruido: { txt: "En llamadas limpia tu voz hasta -45 dB con ENC.", hab: "En llamadas limpia tu voz hasta menos cuarenta y cinco decibeles." },
+          bt: { txt: "Bluetooth 5.4: se conecta a celulares, tablets y computadoras.", hab: "Bluetooth cinco punto cuatro: se conecta a celulares, tablets y computadoras." } },
+        { sel: "producto-boom.html", kw: ["smartbuds", "smart buds", "smart", "boom", "reloj"], nombre: "SmartBuds 2.0", precio: 190,
+          dura: { txt: "El SmartBuds 2.0 dura hasta 60 horas con el estuche: 4 horas por carga.", hab: "El Smartbuds dos punto cero dura hasta sesenta horas con el estuche: cuatro horas por carga." },
+          pant: { txt: "No trae pantalla, pero sí reloj inteligente con clima y agenda.", hab: "No trae pantalla, pero sí reloj inteligente con clima y agenda." },
+          trad: { txt: "Traducción y asistente de IA con la app gratuita ZWSvibe.", hab: "Traducción y asistente de inteligencia artificial con la app gratuita ZWSvibe." },
+          ruido: { txt: "Tiene micrófono para llamadas claras.", hab: "Tiene micrófono para llamadas claras." },
+          bt: { txt: "Bluetooth 5.4 y audio digital hasta 96 kHz.", hab: "Bluetooth cinco punto cuatro, y audio digital hasta noventa y seis kilohercios." } },
+        { sel: "producto-03.html", kw: ["bsoon", "bsun", "b9", "a9", "a 9", "b soon"], nombre: "Bsoon A9 Pro", precio: 200,
+          dura: { txt: "El Bsoon A9 Pro dura 4.5 horas por carga, con estuche de 500 mAh.", hab: "El Bsun A nueve pro dura cuatro horas y media por carga, con estuche de quinientos miliamperios." },
+          pant: { txt: "Sí: pantalla digital en el estuche, ves la hora y la batería de un vistazo.", hab: "Sí: pantalla digital en el estuche. Ves la hora y la batería de un vistazo." },
+          trad: { txt: "El Bsoon no traduce; para eso está el A10 Pro, que traduce con IA en 4 modos.", hab: "El Bsun no traduce. Para eso está el A diez pro, que traduce con inteligencia artificial en cuatro modos." },
+          ruido: { txt: "Sí, con cancelación de ruido.", hab: "Sí, con cancelación de ruido." },
+          bt: { txt: "Bluetooth 5.0 con carga USB-C.", hab: "Bluetooth cinco punto cero, con carga USB C." } },
+        { sel: "producto-04.html", kw: ["inear", "in ear", "in-ear", "x55", "transparente", "oreja"], nombre: "Audífonos In-ear", precio: 150,
+          dura: { txt: "Del In-ear te confirmo la batería exacta por WhatsApp.", hab: "Del In ear te confirmo la batería exacta por WhatsApp." },
+          pant: { txt: "No trae pantalla; su estuche tiene tapa transparente e indicador de batería.", hab: "No trae pantalla. Su estuche tiene tapa transparente e indicador de batería." },
+          trad: { txt: "El In-ear no traduce; para eso está el A10 Pro.", hab: "El In ear no traduce. Para eso está el A diez pro." },
+          ruido: { txt: "Tiene micrófono para llamadas.", hab: "Tiene micrófono para llamadas." },
+          bt: { txt: "Sí, con Bluetooth.", hab: "Sí, con Bluetooth." } }
       ];
+      var RELLENOS = / (quiero|quisiera|dame|busca|buscar|buscame|muéstrame|muestrame|muestra|ver|me interesa|por favor|el|la|los|las|un|una|unos|unas|de|del|audífonos|audifonos|audífono|audifono|par|cuánto|cuanto|cuesta|cuestan|vale|precio|es|está|esta) /g;
       function norm(s) {
-        return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+        return (" " + s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ");
       }
       function hablar(txt) {
         try {
@@ -987,6 +1006,15 @@
           window.speechSynthesis.speak(u);
         } catch (e) {}
       }
+      function marcar(hit) {
+        var card = document.querySelector('a[href="' + hit.sel + '"]');
+        var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (card) {
+          card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+          card.classList.add("voz-hit");
+          setTimeout(function () { card.classList.remove("voz-hit"); }, 3000);
+        }
+      }
       var rec = null;
       var activo = false;
       function reset() {
@@ -997,7 +1025,7 @@
       btn.addEventListener("click", function () {
         if (activo) { try { rec.stop(); } catch (e) {} return; }
         try { rec = new SR(); } catch (e) {
-          msg.textContent = "Tu navegador no deja usar el micr\u00f3fono.";
+          msg.textContent = "Tu navegador no deja usar el micrófono.";
           return;
         }
         rec.lang = "es-MX";
@@ -1005,43 +1033,151 @@
         rec.maxAlternatives = 3;
         activo = true;
         btn.classList.add("on");
-        btn.textContent = "Escuchando\u2026 (pica para parar)";
-        msg.textContent = "Di el nombre del producto, por ejemplo: A10 Pro";
+        btn.textContent = "Escuchando… (pica para parar)";
+        msg.textContent = "Dime algo como: quiero el A10 Pro, o cuánto cuesta el In-ear";
         rec.onresult = function (ev) {
           var res = ev.results[ev.results.length - 1];
           var dicho = "";
           for (var i = 0; i < res.length; i++) dicho += " " + res[i].transcript;
           var q = norm(dicho);
+          function di(texto, hablado) {
+            msg.textContent = texto;
+            hablar(hablado || texto);
+          }
+          if (/ (como compro|como funciona|como pido|como pago|ayuda|ayudame|no se|no se que|quiz|recomiendame|empezar) /.test(q)) {
+            di("Es fácil: elige un producto, pícale a Agregar carrito y pídele por WhatsApp. Pagas cuando lo tengas en tu mano. O dime qué buscas.", "Es fácil. Eliges tu producto, le pica a agregar carrito y pides por WhatsApp. Pagas cuando lo tengas en tu mano. O dime qué buscas.");
+            return;
+          }
+          if (/ (entrega|domicilio|envio|llevan|cuando llega|cuando recibo|donde entregan) /.test(q)) {
+            di("Entrego en Ciudad Constitución: entrega personal por $20, acordamos dónde vernos; o a domicilio por $50, me pasas tu ubicación y te lo llevo.", "Entrego en Ciudad Constitución. Entrega personal por veinte pesos: acordamos dónde vernos. O a domicilio por cincuenta pesos: me pasas tu ubicación y te lo llevo.");
+            return;
+          }
+          if (/ (horario|atienden|abierto|abren|que hora) /.test(q)) {
+            di("Atendemos de lunes a sábado, de 9 de la mañana a 10 de la noche.", "Atendemos de lunes a sábado, de nueve de la mañana a diez de la noche.");
+            return;
+          }
+          if (/ (whatsapp|numero|telefono|llamada|llamarte|contacto) /.test(q)) {
+            di("Mi WhatsApp es 613 141 3525. También está en la página de contacto.", "Mi WhatsApp es el seis, uno, tres. Uno, cuatro, uno. Tres, cinco, dos, cinco.");
+            return;
+          }
+          if (/ (efectivo|tarjeta|transferencia|formas de pago) /.test(q)) {
+            di("El pago es en efectivo, cuando recibas tu producto en mano.", "El pago es en efectivo, cuando recibas tu producto en mano.");
+            return;
+          }
+          if (/ (mas barato|mas economico|baratos) /.test(q)) {
+            di("El más barato son los Audífonos In-ear: $150. Te los muestro aquí.", "El más barato son los audífonos In ear, a ciento cincuenta pesos. Te los muestro aquí.");
+            marcar(prods[3]);
+            return;
+          }
+          if (/ (el mejor|mejor audifono|los mejores|cuál es mejor|cual es mejor|cual recomiendas) /.test(q)) {
+            di("El más completo es el A10 Pro: pantalla, traducción con IA y 36 horas de batería, a $190.", "El más completo es el A diez pro. Pantalla, traducción con inteligencia artificial y treinta y seis horas de batería, a ciento noventa pesos.");
+            marcar(prods[0]);
+            return;
+          }
+          if (/ (mas caro|el mas caro|top) /.test(q)) {
+            di("El más caro es el Bsoon A9 Pro: $200. Trae estuche con pantalla digital y cancelación de ruido.", "El más caro es el Bsun A nueve pro, a doscientos pesos. Trae estuche con pantalla digital y cancelación de ruido.");
+            marcar(prods[2]);
+            return;
+          }
+          if (/ (cuantos productos|cuantos audifonos|cuantos modelos|que tienen|que venden|que hay) /.test(q)) {
+            di("Manejo 4 modelos: A10 Pro, SmartBuds 2.0, Bsoon A9 Pro y Audífonos In-ear.", "Manejo cuatro modelos: A diez pro, Smartbuds dos punto cero, Bsun A nueve pro, y audífonos In ear.");
+            return;
+          }
+          if (/ (nuevo|nuevos|proximamente|pronto|que viene) /.test(q)) {
+            di("Están llegando cosas nuevas al catálogo. Pícale a Próximamente en el menú para ver qué se viene.", "Están llegando cosas nuevas al catálogo. Pícale a próximamente en el menú para ver qué se viene.");
+            return;
+          }
+          if (/ (carrito|agregar|anadir|sumar) /.test(q)) {
+            di("En la página de cada audífono hay un botón que dice Agregar carrito. Cada pique suma una pieza, y en el carrito ves el total.", "En la página de cada audífono hay un botón que dice agregar carrito. Cada pique suma una pieza, y en el carrito ves el total.");
+            return;
+          }
+          if (/ (favorito|corazon|guardar) /.test(q)) {
+            di("En cada producto hay un corazón: le pica y se guarda en tus favoritos, en la entrada 06 del menú.", "En cada producto hay un corazón. Le pica y se guarda en tus favoritos, en la entrada cero seis del menú.");
+            return;
+          }
+          if (/ (garantia|devolucion|devolver|cambio|falla|dañado) /.test(q)) {
+            di("Eso lo acordamos contigo directo: escríbeme por WhatsApp al 613 141 3525 y lo platicamos.", "Eso lo acordamos contigo directo. Escríbeme por WhatsApp y lo platicamos.");
+            return;
+          }
+          if (/ (quien eres|que eres|como te llamas|eres un robot) /.test(q)) {
+            di("Soy el asistente de TecNova. Te ayudo a elegir tu audífono.", "Soy el asistente de TecNova. Te ayudo a elegir tu audífono.");
+            return;
+          }
+          if (/ (tengo 150|150 pesos) /.test(q)) {
+            di("Con $150 te van los Audífonos In-ear. Te los muestro.", "Con ciento cincuenta pesos te van los audífonos In ear. Te los muestro.");
+            marcar(prods[3]);
+            return;
+          }
+          if (/ (tengo 190|190 pesos) /.test(q)) {
+            di("Con $190 tienes dos opciones buenas: el A10 Pro con pantalla y traducción IA, o el SmartBuds 2.0 con reloj y 60 horas de batería.", "Con ciento noventa pesos tienes dos opciones: el A diez pro, con pantalla y traducción, o el Smartbuds dos punto cero, con reloj y sesenta horas de batería.");
+            marcar(prods[0]);
+            return;
+          }
+          if (/ (tengo 200|200 pesos) /.test(q)) {
+            di("Con $200 va el Bsoon A9 Pro, el más completo en cancelación de ruido.", "Con doscientos pesos va el Bsun A nueve pro, el más completo en cancelación de ruido.");
+            marcar(prods[2]);
+            return;
+          }
+          if (/ (para musica|para escuchar|para entrenar|para correr|para deporte|para la calle) /.test(q)) {
+            di("Para música y día a día van muy bien el A10 Pro o el In-ear. Te muestro el A10 Pro.", "Para música y día a día van muy bien el A diez pro o el In ear. Te muestro el A diez pro.");
+            marcar(prods[0]);
+            return;
+          }
+          if (/ (para traducir|traduccion|traducir|idiomas|ingles) /.test(q)) {
+            di("Para traducir conversaciones, el A10 Pro es el indicado: traducción con IA en 4 modos.", "Para traducir conversaciones, el A diez pro es el indicado: traducción con inteligencia artificial en cuatro modos.");
+            marcar(prods[0]);
+            return;
+          }
+          if (/ (para regalar|regalo|cumpleanos|navidad) /.test(q)) {
+            di("De regalo, el SmartBuds 2.0 con su reloj impresiona. Y el In-ear si quieres algo más accesible.", "De regalo, el Smartbuds dos punto cero con su reloj impresiona. Y el In ear si quieres algo más accesible.");
+            marcar(prods[1]);
+            return;
+          }
+          var limpio = q.replace(RELLENOS, " ");
           var hit = null;
           for (var j = 0; j < prods.length && !hit; j++) {
             for (var k = 0; k < prods[j].kw.length; k++) {
-              if (q.indexOf(prods[j].kw[k]) !== -1) { hit = prods[j]; break; }
+              if (limpio.indexOf(prods[j].kw[k]) !== -1 || q.indexOf(prods[j].kw[k]) !== -1) { hit = prods[j]; break; }
             }
           }
           if (hit) {
-            var card = document.querySelector('a[href="' + hit.sel + '"]');
-            var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (card) {
-              card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
-              card.classList.add("voz-hit");
-              setTimeout(function () { card.classList.remove("voz-hit"); }, 3000);
+            marcar(hit);
+            if (/ (bateria|dura|duran|horas|duracion|autonomia) /.test(q)) {
+              di(hit.dura.txt, hit.dura.hab);
+            } else if (/ (pantalla) /.test(q)) {
+              di(hit.pant.txt, hit.pant.hab);
+            } else if (/ (traduc|idioma|ingles) /.test(q)) {
+              di(hit.trad.txt, hit.trad.hab);
+            } else if (/ (ruido|llamada|microfono|escuchan) /.test(q)) {
+              di(hit.ruido.txt, hit.ruido.hab);
+            } else if (/ (bluetooth|conecta|conectar|compatible|celular) /.test(q)) {
+              di(hit.bt.txt, hit.bt.hab);
+            } else if (/ (cuanto cuesta|cuesta|cuestan|precio|vale) /.test(q)) {
+              di("El " + hit.nombre + " cuesta $" + hit.precio + ".", "El " + hit.nombre + " cuesta " + hit.precio + " pesos.");
+            } else {
+              di("Aquí está: " + hit.nombre + " — $" + hit.precio, "Aquí está el " + hit.nombre + ". Cuesta " + hit.precio + " pesos.");
             }
-            msg.textContent = "Aqu\u00ed est\u00e1: " + hit.nombre;
-            hablar("Aqu\u00ed est\u00e1 el " + hit.nombre);
-          } else {
-            msg.textContent = "No encontr\u00e9 lo que dijiste. Repite el nombre del producto.";
-            hablar("No encontr\u00e9 ese producto. Di el nombre del que buscas.");
+            return;
           }
+          if (/ (hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|holaa) /.test(q)) {
+            di("¡Hola! Bienvenido a TecNova. Dime qué audífono buscas: A10 Pro, SmartBuds, Bsoon o In-ear.", "¡Hola! Bienvenido a TecNova. Dime qué audífono buscas. Tengo A diez pro, Smartbuds, Bsun, o In ear.");
+            return;
+          }
+          if (/ (gracias|muchas gracias|adios|chao|bye|hasta luego) /.test(q)) {
+            di("¡Con gusto! Aquí estoy si necesitas algo más.", "¡Con gusto! Aquí estoy si necesitas algo más.");
+            return;
+          }
+          di("No te entendí. Di un nombre: A10 Pro, SmartBuds, Bsoon o In-ear. O pregúntame por la entrega, el horario, la batería o cómo comprar.", "No te entendí bien. Di el nombre de un producto, o pregúntame por la entrega, el horario, la batería, o cómo comprar.");
         };
         rec.onend = reset;
         rec.onerror = function (ev) {
           reset();
           if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
-            msg.textContent = "No me dieron permiso de usar el micr\u00f3fono.";
+            msg.textContent = "No me dieron permiso de usar el micrófono.";
           } else if (ev.error === "no-speech") {
-            msg.textContent = "No te escuch\u00e9. P\u00edcale otra vez y habla.";
+            msg.textContent = "No te escuché. Pícale otra vez y habla.";
           } else {
-            msg.textContent = "El micr\u00f3fono no funciona aqu\u00ed. Prueba en Chrome.";
+            msg.textContent = "El micrófono no funciona aquí. Prueba en Chrome.";
           }
         };
         try { rec.start(); } catch (e) { reset(); }
